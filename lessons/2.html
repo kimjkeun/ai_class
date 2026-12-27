@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2회차 · 내 업무에 적용하기 | 3학년부 AI 에이전트 연수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-key="g3-l2-done">
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../">← 연수 목록</a>
+    <div class="prog" aria-live="polite"><span id="progText">0 / 6 완료</span><span class="trk"><i id="progBar"></i></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="lesson-hero">
+    <div class="meta"><span><b>2회차</b></span><span>내 업무에 적용하기</span><span>80분</span><span>Antigravity CLI (agy)</span></div>
+    <h1>내 업무에 적용하기</h1>
+    <p class="goal">오늘의 목표: <span class="mark">엑셀, 회의록, 가정통신문, 파일 이름 바꾸기를 말로 시켜 보고, 내 업무 하나에 써 본다.</span> 코드는 몰라도 됩니다. 필요한 도구는 에이전트가 알아서 챙깁니다.</p>
+    <div class="takeaways">
+      <span><b>①</b>무엇을 · 어디에 · 어떻게</span>
+      <span><b>②</b>결과 확인 → 고쳐 말하기</span>
+      <span><b>③</b>개인정보는 맡기지 않기</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="오늘의 순서" id="toc">
+      <a href="#s0"><b><span>0</span></b>준비<small>10분</small></a>
+      <a href="#s1"><b><span>1</span></b>엑셀 · 명렬표<small>20분</small></a>
+      <a href="#s2"><b><span>2</span></b>회의 메모 → 회의록<small>12분</small></a>
+      <a href="#s3"><b><span>3</span></b>가정통신문 초안<small>10분</small></a>
+      <a href="#s4"><b><span>4</span></b>파일 이름 한꺼번에<small>8분</small></a>
+      <a href="#s5"><b><span>5</span></b>내 업무 하나<small>20분</small></a>
+      <a href="#faq" class="faq-link"><b>?</b>막혔을 때<small>상시</small></a>
+    </nav>
+
+    <main>
+      <!-- 0 -->
+      <section class="step" id="s0" data-step="s0">
+        <div class="step-head"><span class="n">0</span><h2>준비</h2><span class="time">10분</span></div>
+
+        <div class="sub">
+          <h3><span class="k">0-1</span>오늘의 작업 폴더</h3>
+          <ol class="plain">
+            <li>탐색기에서 <code class="i">C:\projects</code>에 새 폴더 <code class="i">agent-2</code>를 만들고 들어갑니다.</li>
+            <li>빈 곳 오른쪽 클릭 → <b>터미널에서 열기</b> → <code class="i">agy</code>.</li>
+          </ol>
+          <div class="cmd"><span class="lbl">터미널 · C:\projects\agent-2</span><pre>agy</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">0-2</span>울타리와 준비를 한 번에</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>이 폴더에 AGENTS.md를 만들어줘. 규칙: 현재 폴더 밖의 파일은 읽거나 쓰거나 고치지 않는다(하위 폴더는 괜찮음). 원본 파일은 고치지 말고 결과는 새 파일로 저장한다. 답은 존댓말로 짧게 한다.</pre><button class="copy" type="button">복사</button></div>
+          <p><code class="i">/exit</code> → <code class="i">agy</code>로 다시 켜고 <kbd>Shift</kbd>+<kbd>Tab</kbd>으로 <b>Auto mode</b>를 켭니다. 그다음 문서 도구를 준비시킵니다.</p>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>오늘 이 폴더에서 엑셀(.xlsx)과 워드(.docx) 파일을 만들고 고칠 거야. 그렇게 할 수 있게 필요한 걸 준비해줘. 설치가 필요하면 무엇을 설치하는지 먼저 한 줄로 알려줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="note">
+            <b class="t">에이전트가 "설치해도 될까요?"라고 물으면</b>
+            <p>엑셀·워드 파일을 다루는 데 필요한 무료 도구(예: 파이썬과 부품)를 설치하려는 것입니다. 무엇을 설치하는지 읽고 허용하세요. 몇 분 걸릴 수 있고, <b>한 번만 하면</b> 다음부터는 바로 됩니다.</p>
+          </div>
+        </div>
+        <button class="done-btn" type="button" data-done="s0" aria-pressed="false">준비 완료</button>
+      </section>
+
+      <!-- 1 -->
+      <section class="step" id="s1" data-step="s1">
+        <div class="step-head"><span class="n">1</span><h2>엑셀 · 명렬표 다루기</h2><span class="time">20분</span></div>
+        <p class="lead">연습용 명렬표도 <b>에이전트에게 만들게</b> 합니다. 진짜 명렬표는 쓰지 않습니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">1-1</span>가짜 명렬표 만들기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>연습용 가짜 명렬표 엑셀 파일 '3학년_명렬표.xlsx'를 만들어줘. 3학년 1반부터 5반까지, 반마다 학생 8명. 열은 반, 번호, 이름(누가 봐도 가짜인 가명), 상담 희망일(12월 29일, 30일, 31일 중 하나), 희망 진로(대학, 취업, 미정 중 하나).</pre><button class="copy" type="button">복사</button></div>
+          <p>탐색기에서 파일을 더블클릭해 엑셀로 열어 봅니다. 확인했으면 엑셀을 <b>닫고</b> 다음으로 갑니다(열려 있으면 에이전트가 파일을 못 고칠 수 있습니다).</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-2</span>나누고, 세고, 표시하기</h3>
+          <p>한 번에 하나씩 시키고, 매번 엑셀로 열어 확인합니다.</p>
+          <div class="cmd prompt"><span class="lbl">① 반별 시트</span><pre>3학년_명렬표.xlsx를 반별 시트로 나눈 새 파일 '반별_명렬표.xlsx'를 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">② 집계</span><pre>상담 희망일별로 반마다 몇 명인지 표로 정리한 시트를 반별_명렬표.xlsx 맨 앞에 넣어줘. 숫자는 수식 말고 값으로 넣어줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">③ 표시</span><pre>희망 진로가 '미정'인 학생 줄은 노란색으로 칠해줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">④ 반별 파일</span><pre>반마다 따로 파일로 저장해줘. '반별' 폴더 안에 1반.xlsx부터 5반.xlsx까지.</pre><button class="copy" type="button">복사</button></div>
+          <div class="tip"><b>잘 시키는 요령: 무엇을 · 어디에 · 어떻게</b><br>"정리해줘"보다 "<b>상담 희망일별로</b>(무엇을) <b>맨 앞 시트에</b>(어디에) <b>표로</b>(어떻게)"가 한 번에 맞습니다. 결과가 마음에 안 들면 "표 제목 줄을 굵게 해줘"처럼 <b>고쳐 말하면</b> 됩니다.</div>
+        </div>
+        <button class="done-btn" type="button" data-done="s1" aria-pressed="false">엑셀 완료</button>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" id="s2" data-step="s2">
+        <div class="step-head"><span class="n">2</span><h2>회의 메모 → 회의록</h2><span class="time">12분</span></div>
+        <p class="lead">회의 중에 대충 적은 메모를 붙여 넣고 <b>회의록 문서</b>로 만들게 합니다. 아래 메모는 연습용으로 지어낸 것입니다.</p>
+        <div class="cmd prompt"><span class="lbl">에이전트에게 · 메모째로 복사</span><pre>아래 메모로 '3학년부_협의회_회의록.docx'를 만들어줘. 일시, 장소, 참석자, 안건별 논의 내용, 결정 사항, 할 일(담당·기한) 순서로 표를 섞어서 깔끔하게.
+
+---메모---
+12/22 3학년부 협의회 3층 협의실
+부장, 1~5반 담임, 진로샘 참석 (2반 출장)
+1. 졸업식 1/9 금 10시 강당. 리허설 1/8 6교시. 졸업앨범 배부 당일 아침 교실에서
+2. 겨울방학 진학 상담 12/29~31 반별로. 시간표는 각 담임이 짜서 26일까지 부장한테
+3. 생기부 마감 1/5. 서로 바꿔서 오탈자 점검 → 1반↔2반 3반↔4반 5반은 부장이
+4. 기타: 졸업 영상 학생회가 만듦 사진 담임별 20장씩 1/2까지</pre><button class="copy" type="button">복사</button></div>
+        <p>열어 보고 고쳐 말합니다.</p>
+        <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>할 일 표를 기한이 빠른 순서로 바꾸고, 맨 위에 '결정 사항 요약' 세 줄을 넣어줘.</pre><button class="copy" type="button">복사</button></div>
+        <div class="tip"><b>더 해보기</b>: "이 회의록을 카톡방에 올릴 다섯 줄 요약으로도 써줘." → 화면에 나온 글을 그대로 복사해 쓰면 됩니다.</div>
+        <button class="done-btn" type="button" data-done="s2" aria-pressed="false">회의록 완료</button>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" id="s3" data-step="s3">
+        <div class="step-head"><span class="n">3</span><h2>가정통신문 초안</h2><span class="time">10분</span></div>
+        <p class="lead">방금 만든 회의록에서 <b>필요한 내용을 꺼내</b> 가정통신문을 쓰게 합니다. 파일끼리 이어 쓰는 게 에이전트의 장점입니다.</p>
+        <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>3학년부_협의회_회의록.docx를 보고 학부모님께 보낼 졸업식 안내 가정통신문 '졸업식_안내.docx'를 써줘. 학교 이름은 ○○고등학교로 두고, 정중한 말투로 A4 한 장 안에. 일시·장소는 표로 넣어줘.</pre><button class="copy" type="button">복사</button></div>
+        <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>문장을 조금 더 짧고 따뜻하게 바꾸고, 맨 아래에 '문의: 3학년부' 한 줄과 날짜를 넣어줘.</pre><button class="copy" type="button">복사</button></div>
+        <div class="note">
+          <b class="t">학교 양식이 있다면</b>
+          <p>학교 가정통신문 양식(.docx)을 이 폴더에 넣고 "이 양식에 내용만 채워서 새 파일로 저장해줘"라고 하면 됩니다. 한글(.hwp) 파일은 바로 못 여는 경우가 많으니, 한글에서 <b>다른 이름으로 저장 → .docx 또는 .hwpx</b>로 바꿔 넣으세요.</p>
+        </div>
+        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">가정통신문 완료</button>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" id="s4" data-step="s4">
+        <div class="step-head"><span class="n">4</span><h2>파일 이름 한꺼번에 바꾸기</h2><span class="time">8분</span></div>
+        <p class="lead">하나씩 하면 지루한 일일수록 에이전트에게 잘 맞습니다. 1단계에서 만든 반별 파일 이름을 바꿔 봅니다.</p>
+        <div class="cmd prompt"><span class="lbl">① 먼저 미리보기</span><pre>반별 폴더의 파일 이름을 '2026_3학년_1반_상담명단.xlsx' 형식으로 바꾸려고 해. 바꾸기 전에 지금 이름 → 바뀔 이름을 표로만 보여줘.</pre><button class="copy" type="button">복사</button></div>
+        <div class="cmd prompt"><span class="lbl">② 확인했으면</span><pre>좋아, 그대로 바꿔줘.</pre><button class="copy" type="button">복사</button></div>
+        <div class="tip"><b>미리보기 → 실행</b> 순서를 꼭 지키세요. 실제 업무에서 사진 수백 장, 스캔 파일 수십 개 이름을 바꿀 때도 똑같이 하면 됩니다. "날짜별 폴더로 나눠줘", "이름에 붙은 (1)을 지워줘"도 같은 방식입니다.</div>
+        <button class="done-btn" type="button" data-done="s4" aria-pressed="false">이름 바꾸기 완료</button>
+      </section>
+
+      <!-- 5 -->
+      <section class="step" id="s5" data-step="s5">
+        <div class="step-head"><span class="n">5</span><h2>내 업무 하나에 써 보기</h2><span class="time">20분</span></div>
+        <p class="lead">떠올려 온 반복 업무 하나를 골라 직접 해 봅니다. 어떻게 시킬지 모르겠으면 <b>에이전트에게 먼저 물어보면</b> 됩니다.</p>
+        <div class="cmd prompt"><span class="lbl">어떻게 시킬지 모를 때</span><pre>나는 매번 [업무를 한두 줄로]를 이렇게 해: [지금 하는 방법]. 이걸 너한테 맡기려면 어떤 파일을 이 폴더에 넣고 어떻게 말하면 돼? 단계로 알려줘.</pre><button class="copy" type="button">복사</button></div>
+        <div class="screen">선생님들이 많이 해 본 예
+· 반별로 흩어진 엑셀 여러 개를 한 파일로 합치기 / 학년 전체에서 빠진 사람 찾기
+· 공문 PDF 여러 개를 읽고 할 일·마감일만 표로 뽑기
+· 설문 결과(엑셀 내려받기)를 문항별로 세고 그래프 넣은 보고서 만들기
+· 사진 수십 장 이름을 날짜_행사명_번호로 바꾸고 행사별 폴더로 나누기
+· 연수 자료 여러 개를 한 장짜리 요약으로</div>
+        <div class="note">
+          <b class="t">실제 자료를 쓸 때 지킬 것</b>
+          <p>① 학생 이름·연락처·성적·상담 내용이 든 파일은 <b>넣지 않습니다</b>(꼭 필요하면 이름을 번호로 바꾼 사본으로). ② 원본은 따로 두고 <b>사본을 작업 폴더에</b> 넣습니다. ③ 결과는 <b>내가 열어 확인</b>한 뒤에 씁니다.</p>
+        </div>
+        <p>잘 된 프롬프트가 있으면 옆 선생님과 바꿔 보세요. 다음 시간에는 오늘 만든 것 같은 자료를 <b>웹 페이지</b>로 모으고 나누는 법을 배웁니다.</p>
+        <div class="pager">
+          <a href="1.html"><small>← 이전</small><b>1회차 · AI 에이전트 익히기</b></a>
+          <a class="next" href="3.html"><small>다음 →</small><b>3회차 · Apps Script로 웹 만들기</b></a>
+        </div>
+        <button class="done-btn" type="button" data-done="s5" aria-pressed="false">오늘 실습 완료!</button>
+      </section>
+
+      <!-- 막혔을 때 -->
+      <section class="step" id="faq">
+        <div class="step-head"><span class="n">?</span><h2>막혔을 때</h2><span class="time">상시</span></div>
+        <details><summary><b>"파일이 다른 프로그램에서 사용 중"이라고 나와요</b></summary>
+          <p>엑셀이나 워드에서 그 파일이 열려 있어서입니다. 프로그램을 닫고 "다시 해줘"라고 하세요.</p></details>
+        <details><summary><b>설치가 오래 걸리거나 실패해요</b></summary>
+          <p>나온 오류 문장을 그대로 두고 "이 오류 해결해줘"라고 하면 대부분 에이전트가 고칩니다. 학교 와이파이가 막는 경우도 있으니, 안 되면 휴대폰 핫스팟으로 바꿔 보세요.</p></details>
+        <details><summary><b>엑셀 숫자 칸이 비어 보이거나 #이 떠요</b></summary>
+          <p>"수식 말고 값으로 넣어줘", "열 너비를 내용에 맞춰줘"라고 고쳐 말하세요.</p></details>
+        <details><summary><b>한글이 깨져 보여요</b></summary>
+          <p>"한글이 깨져. 맑은 고딕 글꼴로 다시 만들어줘."라고 하세요.</p></details>
+        <details><summary><b>원본을 고쳐 버렸어요</b></summary>
+          <p>AGENTS.md에 "원본은 고치지 않는다" 규칙이 있는지 확인하세요. 오늘 파일은 모두 에이전트가 만든 연습 자료라 다시 만들게 하면 됩니다. 실제 업무에서는 꼭 <b>사본</b>으로 하세요.</p></details>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="../assets/lesson.js" defer></script>
+<script src="../assets/toc.js" defer></script>
+</body>
+</html>

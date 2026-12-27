@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3회차 · 구글 Apps Script로 웹 만들기 | 3학년부 AI 에이전트 연수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-key="g3-l3-done">
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../">← 연수 목록</a>
+    <div class="prog" aria-live="polite"><span id="progText">0 / 6 완료</span><span class="trk"><i id="progBar"></i></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="lesson-hero">
+    <div class="meta"><span><b>3회차</b></span><span>구글 Apps Script로 웹 만들기</span><span>80분</span><span>개인 Gmail 필요</span></div>
+    <h1>말로 만드는 우리 학년 웹 페이지</h1>
+    <p class="goal">오늘의 목표: <span class="mark">에이전트가 만든 웹 페이지를 구글 Apps Script에 붙여 넣어, 구글 시트에 저장되는 주소 하나로 공유한다.</span> 연수 신청 페이지도 이 방법으로 만들었습니다.</p>
+    <div class="takeaways">
+      <span><b>①</b>한 문장 기획 → 계획</span>
+      <span><b>②</b>Code.gs + index.html</span>
+      <span><b>③</b>붙여 넣기 → 웹 앱 배포 → 주소</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="오늘의 순서" id="toc">
+      <a href="#s0"><b><span>0</span></b>Apps Script 웹이란<small>8분</small></a>
+      <a href="#s1"><b><span>1</span></b>폴더 · 한 문장 기획<small>12분</small></a>
+      <a href="#s2"><b><span>2</span></b>만들고 미리 보기<small>18분</small></a>
+      <a href="#s3"><b><span>3</span></b>붙여 넣고 배포<small>20분</small></a>
+      <a href="#s4"><b><span>4</span></b>고치고 다시 배포<small>12분</small></a>
+      <a href="#s5"><b><span>5</span></b>서로 써 보기 · 마무리<small>10분</small></a>
+      <a href="#keys" class="faq-link"><b>⌘</b>배포 순서표<small>표</small></a>
+      <a href="#faq" class="faq-link"><b>?</b>막혔을 때<small>상시</small></a>
+    </nav>
+
+    <main>
+      <!-- 0 -->
+      <section class="step" id="s0" data-step="s0">
+        <div class="step-head"><span class="n">0</span><h2>Apps Script 웹이란</h2><span class="time">8분</span></div>
+        <p class="lead">구글 시트에 딸린 작은 프로그램 공간입니다. 여기에 웹 페이지를 넣고 <b>"웹 앱으로 배포"</b>를 누르면, 구글이 인터넷 주소를 줍니다. 서버도, 따로 가입할 서비스도 필요 없습니다.</p>
+        <div class="screen">[휴대폰 · PC 브라우저]  ── 주소(…/exec) 열기 ──▶  [구글 Apps Script]
+   신청, 메시지, 조사 입력          ◀── 화면 보내기 ──        Code.gs  ·  index.html
+                                                              │ 저장 · 불러오기
+                                                              ▼
+                                                        [구글 시트]  ← 내가 바로 열어 보는 결과표</div>
+        <ul class="plain">
+          <li><b>index.html</b>: 사람들이 보는 화면 (입력 칸, 버튼, 결과판)</li>
+          <li><b>Code.gs</b>: 구글 쪽에서 도는 코드 (시트에 저장하고 꺼내 오기)</li>
+          <li>두 파일 모두 <b>에이전트가 만들고</b>, 우리는 <b>복사해서 붙여 넣기</b>만 합니다.</li>
+        </ul>
+        <div class="tip">연수 신청 페이지(인트로, 시간 선택, 신청 현황)가 바로 이 구조입니다. 파일 세 개(Code.gs, index.html, sound.html)를 붙여 넣어 만들었습니다.</div>
+        <button class="done-btn" type="button" data-done="s0" aria-pressed="false">구조 이해</button>
+      </section>
+
+      <!-- 1 -->
+      <section class="step" id="s1" data-step="s1">
+        <div class="step-head"><span class="n">1</span><h2>폴더 만들고 한 문장 기획</h2><span class="time">12분</span></div>
+
+        <div class="sub">
+          <h3><span class="k">1-1</span>내 웹 이름으로 폴더 만들기</h3>
+          <ol class="plain">
+            <li>탐색기에서 <code class="i">C:\projects</code>에 <b>내 웹 이름</b>으로 폴더를 만듭니다. 예: <code class="i">counsel-booking</code>, <code class="i">rolling-paper</code>, <code class="i">college-survey</code></li>
+            <li>폴더 안 빈 곳 오른쪽 클릭 → <b>터미널에서 열기</b> → <code class="i">agy</code></li>
+          </ol>
+          <div class="cmd"><span class="lbl">터미널 · 내 웹 폴더</span><pre>agy</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">에이전트에게 · 울타리</span><pre>이 폴더에 AGENTS.md를 만들어줘. 규칙: 현재 폴더 밖의 파일은 읽거나 쓰거나 고치지 않는다. 이 폴더는 구글 Apps Script 웹 앱 프로젝트이고, 파일은 Code.gs와 index.html 두 개로 만든다. 나는 코드를 모르니 설명은 쉽게 한다.</pre><button class="copy" type="button">복사</button></div>
+          <p><code class="i">/exit</code> → <code class="i">agy</code>로 다시 켜고 <kbd>Shift</kbd>+<kbd>Tab</kbd>으로 <b>plan</b>을 켭니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-2</span>무엇을 만들지 한 문장으로</h3>
+          <p>아래에서 하나를 고르거나, 내 아이디어로 바꿔 씁니다. <b>누가 · 무엇을 · 결과를 어떻게 보는지</b>가 들어가면 충분합니다.</p>
+          <div class="screen"><span class="ok">상담 신청</span>      학부모가 상담 날짜·시간을 고르면, 이미 찬 시간은 막히고 담임은 시트로 확인
+<span class="ok">졸업 롤링페이퍼</span>  선생님·후배가 졸업생에게 한마디를 남기고, 모인 메시지를 카드로 모아 보기
+<span class="ok">진학 결과 조사</span>  반·번호로 결과(수시·정시·취업·미정)를 고르면 반별 집계표가 바로 보임
+<span class="ok">준비물 체크</span>      행사 준비물 목록에서 담당자가 자기 이름으로 체크, 남은 것만 보기</div>
+          <div class="cmd prompt"><span class="lbl">plan 모드에서 · [ ] 부분을 내 기획으로</span><pre>구글 Apps Script 웹 앱을 만들고 싶어. [학부모가 겨울방학 상담 날짜와 시간을 고르면 이미 신청된 시간은 막히고, 담임은 구글 시트에서 신청 목록을 보는 페이지]. 만들기 전에 나한테 궁금한 걸 세 가지만 물어보고, 그다음 화면 구성 계획을 짧게 세워줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>질문에 답하고 계획을 읽은 뒤, 빼거나 더할 것을 말로 고칩니다. 예: "이름 대신 반·번호만 받아줘", "관리자 화면은 필요 없어".</p>
+          <div class="note">
+            <b class="t">개인정보는 처음부터 덜 받게</b>
+            <p>전화번호, 주민번호, 주소는 받지 않는 쪽으로 기획하세요. 학생 이름이 꼭 필요 없다면 <b>반·번호</b>로 충분합니다. 이 페이지는 주소만 알면 누구나 열 수 있습니다.</p>
+          </div>
+        </div>
+        <button class="done-btn" type="button" data-done="s1" aria-pressed="false">기획 완료</button>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" id="s2" data-step="s2">
+        <div class="step-head"><span class="n">2</span><h2>만들고 내 PC에서 미리 보기</h2><span class="time">18분</span></div>
+        <div class="sub">
+          <h3><span class="k">2-1</span>만들어 달라고 하기</h3>
+          <p>계획이 마음에 들면 <kbd>Shift</kbd>+<kbd>Tab</kbd>으로 <b>Auto mode</b>로 바꾸고 보냅니다.</p>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>좋아, 이 계획대로 만들어줘. 조건:
+- 파일은 Code.gs와 index.html 두 개. 나는 Apps Script 편집기에 복사해서 붙여 넣을 거야.
+- 데이터는 이 스크립트가 붙은 구글 시트에 저장하고, 시트 탭과 머리글은 처음 쓸 때 자동으로 만들어줘.
+- 화면은 휴대폰에서 보기 좋게, 단정하고 따뜻한 디자인으로.
+- index.html을 내 PC에서 더블클릭해도 화면을 미리 볼 수 있게, Apps Script 밖에서는 예시 데이터로 보여줘.
+- 다 만들면 붙여 넣는 순서를 짧게 알려줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+        <div class="sub">
+          <h3><span class="k">2-2</span>미리 보고 고쳐 말하기</h3>
+          <p>탐색기에서 <code class="i">index.html</code>을 더블클릭하면 브라우저에 화면이 뜹니다(저장은 아직 안 됩니다. 예시 데이터입니다).</p>
+          <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>제목을 더 크게 하고, 버튼 색은 학교 색인 남색으로 바꿔줘. 시간 고르는 칸은 목록 대신 버튼으로 보여줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>고친 뒤에는 브라우저에서 <kbd>F5</kbd>(새로고침). 화면을 캡처해 보여 주며 말해도 됩니다: <kbd>⊞ Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 에이전트 창에서 <kbd>Alt</kbd>+<kbd>V</kbd> → "여기 동그라미 친 부분 간격이 너무 좁아".</p>
+          <div class="tip"><b>욕심은 나중에</b>: 처음에는 기능 하나만 제대로 되게 하고, 올려서 써 본 뒤에 더합니다. 4단계에서 고치는 법을 배웁니다.</div>
+        </div>
+        <button class="done-btn" type="button" data-done="s2" aria-pressed="false">화면 완성</button>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" id="s3" data-step="s3">
+        <div class="step-head"><span class="n">3</span><h2>Apps Script에 붙여 넣고 배포</h2><span class="time">20분</span></div>
+        <p class="lead">여기부터는 <b>브라우저(개인 Gmail로 로그인된 크롬)</b>에서 합니다. 에이전트 창은 옆에 그대로 둡니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">3-1</span>시트와 Apps Script 열기</h3>
+          <ol class="plain">
+            <li>주소창에 <code class="i">sheets.new</code>를 치면 새 구글 시트가 열립니다. 왼쪽 위 제목을 내 웹 이름으로 바꿉니다.</li>
+            <li>메뉴 <b>확장 프로그램 → Apps Script</b>. 새 탭에 편집기가 열립니다.</li>
+            <li>왼쪽 위 "제목 없는 프로젝트"를 눌러 이름을 바꿉니다.</li>
+          </ol>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-2</span>Code.gs 붙여 넣기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>Code.gs 내용을 클립보드에 복사해줘.</pre><button class="copy" type="button">복사</button></div>
+          <ol class="plain">
+            <li>편집기의 <b>Code.gs</b>(코드.gs)를 누르고, 안에 있던 글을 <kbd>Ctrl</kbd>+<kbd>A</kbd>로 모두 선택 → <kbd>Ctrl</kbd>+<kbd>V</kbd>로 바꿔 넣습니다.</li>
+            <li><kbd>Ctrl</kbd>+<kbd>S</kbd>로 저장.</li>
+          </ol>
+          <div class="tip">클립보드 복사가 안 되면: 탐색기에서 Code.gs를 오른쪽 클릭 → <b>연결 프로그램 → 메모장</b> → <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd>.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-3</span>index.html 붙여 넣기</h3>
+          <ol class="plain">
+            <li>편집기 왼쪽 <b>파일 옆 +</b> → <b>HTML</b> → 이름에 <code class="i">index</code>만 적고 <kbd>Enter</kbd> (.html은 자동으로 붙습니다).</li>
+            <li>에이전트에게 "index.html 내용을 클립보드에 복사해줘" → 새로 생긴 index.html에 <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> → <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+          </ol>
+          <div class="tip">에이전트가 파일을 세 개 이상 만들었다면, 같은 방법으로 <b>이름을 똑같이</b> 맞춰 하나씩 추가합니다(.gs는 + → 스크립트, .html은 + → HTML).</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-4</span>웹 앱으로 배포</h3>
+          <ol class="plain">
+            <li>오른쪽 위 <b>배포 → 새 배포</b>.</li>
+            <li>"유형 선택" 옆 <b>톱니바퀴 → 웹 앱</b>.</li>
+            <li>다음 사용자 인증 정보로 실행: <b>나</b> · 액세스 권한이 있는 사용자: <b>모든 사용자</b> → <b>배포</b>.</li>
+            <li><b>액세스 승인</b> → 내 계정 선택. "Google에서 확인하지 않은 앱" 화면이 나오면 <b>고급 → (프로젝트 이름)(으)로 이동(안전하지 않음)</b> → <b>허용</b>.</li>
+            <li><b>웹 앱 URL</b>(…/exec로 끝나는 주소)을 복사합니다. 이게 내 웹 주소입니다.</li>
+          </ol>
+          <div class="note">
+            <b class="t">"안전하지 않음"이 나와도 괜찮은 이유</b>
+            <p>구글이 심사하지 않은 <b>내가 만든 코드</b>라는 뜻입니다. 이 코드는 <b>이 시트에만</b> 저장하도록 만들었습니다. 다른 사람이 보낸 Apps Script라면 이 단계에서 멈추세요.</p>
+          </div>
+          <p>복사한 주소를 새 탭에 열어 직접 한 번 입력해 보고, 구글 시트로 돌아가 <b>새 탭과 줄이 생겼는지</b> 확인합니다.</p>
+        </div>
+        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">배포 성공 · 시트에 저장됨</button>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" id="s4" data-step="s4">
+        <div class="step-head"><span class="n">4</span><h2>고치고 다시 배포</h2><span class="time">12분</span></div>
+        <p class="lead">써 보면 고칠 게 보입니다. <b>에이전트에게 고치게 → 다시 붙여 넣기 → 새 버전 배포</b>가 한 바퀴입니다. 주소는 바뀌지 않습니다.</p>
+        <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>신청하면 '신청 완료' 화면과 함께 내가 고른 내용을 한 번 더 보여줘. 그리고 맨 아래에 지금까지 신청 수를 보여줘.</pre><button class="copy" type="button">복사</button></div>
+        <ol class="plain">
+          <li>에이전트가 바꾼 파일을 3-2, 3-3처럼 <b>다시 붙여 넣고</b> 저장합니다. (어느 파일이 바뀌었는지 모르겠으면 "방금 바뀐 파일이 뭐야?")</li>
+          <li><b>배포 → 배포 관리</b> → 연필(수정) → 버전: <b>새 버전</b> → <b>배포</b>.</li>
+          <li>휴대폰이나 브라우저에서 주소를 새로고침합니다. 1~2분 동안은 예전 화면이 나올 수 있습니다.</li>
+        </ol>
+        <div class="tip"><b>오류가 나면</b>: 화면에 나온 오류 문장, 또는 Apps Script 편집기 왼쪽 <b>실행(≡) 기록</b>의 빨간 줄을 복사해 에이전트에게 "이 오류가 나. 고쳐줘."라고 붙여 넣으세요.</div>
+        <button class="done-btn" type="button" data-done="s4" aria-pressed="false">새 버전 배포 완료</button>
+      </section>
+
+      <!-- 5 -->
+      <section class="step" id="s5" data-step="s5">
+        <div class="step-head"><span class="n">5</span><h2>서로 써 보기 · 마무리</h2><span class="time">10분</span></div>
+        <div class="sub">
+          <h3><span class="k">5-1</span>주소 나누기</h3>
+          <ul class="plain">
+            <li>주소를 카톡 <b>나와의 채팅</b>에 보내 휴대폰으로 열어 봅니다.</li>
+            <li>연수 카톡방에 <b>주소 + 한 줄 소개</b>를 올리고, 다른 선생님 페이지에 하나씩 입력해 봅니다.</li>
+            <li>내 시트에 다른 선생님들의 입력이 쌓이는 걸 확인합니다.</li>
+          </ul>
+        </div>
+        <div class="sub">
+          <h3><span class="k">5-2</span>실제로 쓸 때</h3>
+          <ul class="plain">
+            <li>주소를 아는 사람은 누구나 열 수 있습니다. 받는 정보는 <b>꼭 필요한 만큼만</b>, 학생 개인정보를 받는다면 학교 방침과 동의 절차를 먼저 확인하세요.</li>
+            <li>더 받지 않을 때는 <b>배포 관리 → 보관처리</b>로 주소를 닫습니다. 시트 데이터는 그대로 남습니다.</li>
+            <li>내 PC의 프로젝트 폴더가 원본입니다. 다음에 고칠 때도 그 폴더에서 <b>오른쪽 클릭 → 터미널에서 열기 → <code class="i">agy -c</code></b>로 이어서 하면 됩니다.</li>
+          </ul>
+        </div>
+        <div class="sub">
+          <h3><span class="k">5-3</span>4시간 동안 한 것</h3>
+          <div class="screen">1회차  폴더에서 터미널 열기 → agy → 울타리(AGENTS.md) → 계획 → 실행 → 되돌리기
+2회차  엑셀 · 회의록 · 가정통신문 · 이름 바꾸기 → 내 업무 하나
+3회차  한 문장 기획 → Code.gs + index.html → 붙여 넣기 → 웹 앱 배포 → 주소 공유</div>
+          <p>새로운 일을 만나면 오늘처럼 <b>"어떻게 하면 돼? 단계로 알려줘"</b>부터 물어보세요. 수고 많으셨습니다!</p>
+        </div>
+        <div class="pager">
+          <a href="2.html"><small>← 이전</small><b>2회차 · 내 업무에 적용하기</b></a>
+          <a class="next" href="../"><small>목록 →</small><b>연수 목록</b></a>
+        </div>
+        <button class="done-btn" type="button" data-done="s5" aria-pressed="false">연수 완주!</button>
+      </section>
+
+      <!-- 배포 순서표 -->
+      <section class="step" id="keys">
+        <div class="step-head"><span class="n">⌘</span><h2>배포 순서표</h2><span class="time">한눈에</span></div>
+        <table class="keys">
+          <tr><th>할 일</th><th>어디서 · 어떻게</th></tr>
+          <tr class="sec"><td colspan="2">처음 한 번</td></tr>
+          <tr><td>새 시트</td><td>주소창 sheets.new</td></tr>
+          <tr><td>편집기 열기</td><td>확장 프로그램 → Apps Script</td></tr>
+          <tr><td>코드 넣기</td><td>Code.gs 바꿔 넣기 · + → HTML → index</td></tr>
+          <tr><td>배포</td><td>배포 → 새 배포 → 웹 앱 · 나 · 모든 사용자</td></tr>
+          <tr><td>권한 허용</td><td>고급 → (안전하지 않음)으로 이동 → 허용</td></tr>
+          <tr class="sec"><td colspan="2">고칠 때마다</td></tr>
+          <tr><td>에이전트에게 고치게</td><td>agy -c (프로젝트 폴더에서)</td></tr>
+          <tr><td>클립보드로 가져오기</td><td>"○○ 내용을 클립보드에 복사해줘"</td></tr>
+          <tr><td>다시 배포</td><td>배포 관리 → 연필 → 새 버전 → 배포</td></tr>
+          <tr><td>그만 받기</td><td>배포 관리 → 보관처리</td></tr>
+        </table>
+      </section>
+
+      <!-- 막혔을 때 -->
+      <section class="step" id="faq">
+        <div class="step-head"><span class="n">?</span><h2>막혔을 때</h2><span class="time">상시</span></div>
+        <details><summary><b>주소를 열면 "죄송합니다. 파일을 열 수 없습니다"가 나와요</b></summary>
+          <p>크롬에 구글 계정이 여러 개 로그인되어 있을 때 자주 생깁니다. <b>시크릿 창</b>(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>)에서 주소를 열어 보세요. 그래도 안 되면 배포 설정의 액세스가 <b>모든 사용자</b>인지 확인합니다.</p></details>
+        <details><summary><b>학교 계정에서는 "모든 사용자"가 안 보여요</b></summary>
+          <p>학교(교육청) 구글 계정은 학교 밖 공개가 막혀 있는 경우가 많습니다. 개인 Gmail로 시트를 새로 만들어 하세요.</p></details>
+        <details><summary><b>고쳤는데 화면이 그대로예요</b></summary>
+          <p>① 붙여 넣은 뒤 <b>저장</b>했는지 ② <b>새 버전</b>으로 배포했는지(새 배포가 아니라 배포 관리에서) 확인하세요. 1~2분 기다린 뒤 새로고침합니다.</p></details>
+        <details><summary><b>"google is not defined" 같은 오류가 내 PC 미리 보기에서 나요</b></summary>
+          <p>Apps Script 밖이라 생기는 오류입니다. 에이전트에게 "PC에서 열 때는 예시 데이터로 보이게 해줘"라고 하세요. 실제 주소(…/exec)에서는 괜찮습니다.</p></details>
+        <details><summary><b>저장 버튼을 눌러도 시트에 안 들어가요</b></summary>
+          <p>Apps Script 편집기 왼쪽 <b>실행(≡)</b> 메뉴에서 빨간 오류 줄을 열어 복사하고 에이전트에게 붙여 넣으세요. 시트 탭 이름을 손으로 바꿨다면 원래 이름으로 돌려놓습니다.</p></details>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="../assets/lesson.js" defer></script>
+<script src="../assets/toc.js" defer></script>
+</body>
+</html>

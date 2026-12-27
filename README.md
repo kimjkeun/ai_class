@@ -3,7 +3,8 @@
 원래 과정(`C:\Projects\AI_teachr`, 수요 AI 에이전트 빌더스)을 3학년부 선생님용으로 줄여 다시 짠 과정입니다.
 
 ## 정한 것 (2026-12-27)
-- 에이전트: **Gemini CLI 하나**로 통일 (개인 Gmail 로그인 권장)
+- 에이전트: 처음엔 Gemini CLI로 정했으나, Gemini CLI는 2026-06-18부터 무료·개인 계정에서 멈추고 **Antigravity CLI(`agy`)**로 바뀌어 agy로 통일 (개인 Gmail 로그인, 무료는 주간 사용량 한도)
+- 작업 폴더는 `cd` 없이 탐색기에서 만들고 **폴더 빈 곳 오른쪽 클릭 → 터미널에서 열기 → agy**
 - 1회차 에이전트 익히기 / 2회차 업무 적용 (파이썬·MCP는 다루지 않음) / 3회차 구글 Apps Script로 웹 만들기
 - 웹은 Vercel·Next.js 없이 **Apps Script 웹 앱**으로. 코드는 에이전트가 만들고 선생님이 Apps Script 편집기에 **복사·붙여넣기**
 - 회차 시간은 신청 설문으로 정함 (후보: 12/28 2~3·5~6·7~8교시, 12/29 1~2교시·12~13시, 12/30 1~2·3~4교시)
@@ -15,6 +16,12 @@
   - 소리는 `research/intro/make_audio.py`가 ElevenLabs(`.env`의 키)로 만들고 `sound.html`에 base64로 묶음
 - `research/intro/audio/` 원본 소리 (효과음은 원래 과정 video-04에서 가져옴)
 - `kakao.txt` 카톡방에 올릴 안내문
+- `index.html`, `lessons/1~3.html` 강의자료 (원래 과정의 `lesson.css`·`toc.js` 재사용, 공통 스크립트 `assets/lesson.js`: 복사 버튼·진행 체크). 채팅방은 없음
+  - 1회차: 챗봇 vs 에이전트 → agy 설치·로그인 → `C:\projects\agent-1` + 첫 지시 → AGENTS.md·Auto mode → 다운로드 폴더 정리(`assets/samples/downloads-sample.zip`, 원래 과정 02와 같은 자료) → 이어 하기
+  - 2회차: `agent-2`, 문서 도구 준비는 에이전트에게 맡김(파이썬은 가르치지 않음) → 가짜 명렬표 만들기·반별 시트·집계·반별 파일 → 회의 메모(지어낸 것) → 회의록.docx → 가정통신문 → 파일 이름 미리보기 후 바꾸기 → 내 업무 하나
+  - 3회차: 웹 이름 폴더 → plan으로 한 문장 기획 → Code.gs+index.html(PC 미리 보기는 예시 데이터) → sheets.new → Apps Script 붙여 넣기(에이전트가 클립보드에 복사) → 웹 앱 배포(나·모든 사용자) → 새 버전 배포
+  - 확인함(agy 1.6.4, 2026-12-27): AGENTS.md를 읽음, "Code.gs 내용을 클립보드에 복사해줘"가 한글까지 됨
+  - 미확인: Auto mode 표시 이름(원래 과정 기록 기준), 2회차 엑셀·워드 준비(에이전트가 파이썬을 설치하는 흐름), 3회차 전체 흐름을 agy로 끝까지
 
 ## 신청 페이지 올리기
 1. 새 구글 시트 만들기 (이름 예: 3학년부 AI 연수 신청)

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1회차 · AI 에이전트 익히기 | 3학년부 AI 에이전트 연수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-key="g3-l1-done">
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../">← 연수 목록</a>
+    <div class="prog" aria-live="polite"><span id="progText">0 / 6 완료</span><span class="trk"><i id="progBar"></i></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="lesson-hero">
+    <div class="meta"><span><b>1회차</b></span><span>AI 에이전트 익히기</span><span>80분</span><span>Windows 11 · 노트북</span></div>
+    <h1>AI 에이전트 익히기</h1>
+    <p class="goal">오늘의 목표: <span class="mark">에이전트를 설치하고, 울타리를 친 다음, 말 한마디로 엉망인 폴더를 정리한다.</span> 실습은 모두 가짜 자료로 하니 마음껏 시켜 보세요.</p>
+    <div class="takeaways">
+      <span><b>①</b>챗봇과 에이전트의 차이</span>
+      <span><b>②</b>폴더에서 터미널 열고 agy</span>
+      <span><b>③</b>규칙 → 계획 → 실행 → 되돌리기</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="오늘의 순서" id="toc">
+      <a href="#s0"><b><span>0</span></b>챗봇 vs 에이전트<small>10분</small></a>
+      <a href="#s1"><b><span>1</span></b>설치와 로그인<small>20분</small></a>
+      <a href="#s2"><b><span>2</span></b>작업 폴더 · 첫 지시<small>15분</small></a>
+      <a href="#s3"><b><span>3</span></b>울타리 · 자동 모드<small>12분</small></a>
+      <a href="#s4"><b><span>4</span></b>다운로드 폴더 정리<small>18분</small></a>
+      <a href="#s5"><b><span>5</span></b>이어 하기 · 마무리<small>5분</small></a>
+      <a href="#keys" class="faq-link"><b>⌘</b>명령 모음<small>표</small></a>
+      <a href="#faq" class="faq-link"><b>?</b>막혔을 때<small>상시</small></a>
+    </nav>
+
+    <main>
+      <!-- 0 -->
+      <section class="step" id="s0" data-step="s0">
+        <div class="step-head"><span class="n">0</span><h2>웹 챗봇 vs AI 에이전트</h2><span class="time">10분</span></div>
+        <p class="lead">둘 다 같은 AI와 대화합니다. 차이는 <b>손이 있느냐</b>입니다.</p>
+        <div class="compare">
+          <div>
+            <h3>웹 챗봇 (ChatGPT, Gemini 웹)</h3>
+            <ol>
+              <li>질문하면 답을 글로 줍니다.</li>
+              <li>파일은 내가 올리고, 결과는 내가 복사해서 붙입니다.</li>
+              <li>"엑셀을 반별로 나눠줘" → 방법을 알려 줌</li>
+            </ol>
+            <span class="verdict">답은 주지만, 일은 내가 합니다</span>
+          </div>
+          <div>
+            <h3>AI 에이전트 (오늘 쓰는 Antigravity CLI)</h3>
+            <ol>
+              <li>내 노트북의 <b>폴더 안에서</b> 직접 일합니다.</li>
+              <li>파일을 열고, 만들고, 옮기고, 저장까지 합니다.</li>
+              <li>"엑셀을 반별로 나눠줘" → 반별 파일이 생김</li>
+            </ol>
+            <span class="verdict">말로 시키면 결과 파일이 나옵니다</span>
+          </div>
+        </div>
+        <div class="note">
+          <b class="t">오늘 쓰는 도구: Antigravity CLI (명령어 <code class="i">agy</code>)</b>
+          <p>구글이 만든 무료 AI 에이전트입니다. 예전 이름은 Gemini CLI였고, 2026년 6월부터 Antigravity CLI로 바뀌었습니다. <b>개인 Gmail 계정</b>만 있으면 무료로 쓸 수 있고, 일주일 사용량이 정해져 있습니다(연수 실습 정도는 충분합니다).</p>
+        </div>
+        <ul class="plain">
+          <li>에이전트는 내 노트북에서 일하지만 <b>생각은 구글 서버에서</b> 합니다. 에이전트가 읽은 파일 내용은 서버로 갑니다.</li>
+          <li>그래서 <b>실제 학생 자료(성적, 상담 기록, 연락처)는 맡기지 않습니다.</b> 오늘 실습 자료는 모두 가짜입니다.</li>
+        </ul>
+        <button class="done-btn" type="button" data-done="s0" aria-pressed="false">이해했어요</button>
+      </section>
+
+      <!-- 1 -->
+      <section class="step" id="s1" data-step="s1">
+        <div class="step-head"><span class="n">1</span><h2>설치와 로그인</h2><span class="time">20분</span></div>
+        <p class="lead">설치할 때만 명령어를 한 줄 붙여 넣습니다. 그다음부터는 말로 합니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">1-1</span>터미널 열기</h3>
+          <ol class="plain">
+            <li>화면 아래 <b>시작 단추(⊞)를 마우스 오른쪽 클릭</b> → <b>터미널</b>.</li>
+            <li>검은(또는 파란) 창이 뜨고 <code class="i">PS C:\Users\…&gt;</code>가 보이면 성공입니다.</li>
+          </ol>
+          <div class="tip">터미널은 컴퓨터에 <b>글자로</b> 명령하는 창입니다. 붙여 넣기는 <kbd>Ctrl</kbd>+<kbd>V</kbd> 또는 <b>마우스 오른쪽 클릭</b>입니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-2</span>Antigravity CLI 설치</h3>
+          <div class="cmd"><span class="lbl">터미널</span><pre>winget install -e --id Google.AntigravityCLI --accept-source-agreements --accept-package-agreements</pre><button class="copy" type="button">복사</button></div>
+          <p>"설치했습니다"가 나오면 <b>터미널 창을 닫고 새로 엽니다</b>(새 창이어야 <code class="i">agy</code> 명령을 알아봅니다). 그리고 확인합니다.</p>
+          <div class="cmd"><span class="lbl">새 터미널</span><pre>agy --version</pre><button class="copy" type="button">복사</button></div>
+          <div class="screen">이렇게 버전 숫자가 나오면 성공
+<span class="ok">1.6.4</span></div>
+          <div class="tip"><b>winget이 안 되면</b>: 아래 공식 설치 명령을 대신 붙여 넣습니다.
+            <div class="cmd" style="margin-top:8px"><span class="lbl">터미널</span><pre>irm https://antigravity.google/cli/install.ps1 | iex</pre><button class="copy" type="button">복사</button></div></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-3</span>처음 켜고 로그인</h3>
+          <div class="cmd"><span class="lbl">터미널</span><pre>agy</pre><button class="copy" type="button">복사</button></div>
+          <ol class="plain">
+            <li>브라우저가 열리면 <b>개인 Gmail 계정</b>으로 로그인하고 허용합니다.</li>
+            <li>"로그인되었습니다" 화면이 나오면 브라우저를 닫고 터미널로 돌아옵니다.</li>
+            <li>입력 칸이 보이면 <code class="i">/exit</code>를 치고 <kbd>Enter</kbd>로 끕니다. 진짜 작업은 다음 단계의 <b>작업 폴더</b>에서 시작합니다.</li>
+          </ol>
+          <div class="note">
+            <b class="t">학교(교육청) 계정은 피하세요</b>
+            <p>학교 구글 계정은 관리자 설정 때문에 로그인이 막히는 경우가 많습니다. 다른 계정으로 로그인됐다면 <code class="i">agy logout</code> 후 다시 <code class="i">agy</code>.</p>
+          </div>
+        </div>
+        <button class="done-btn" type="button" data-done="s1" aria-pressed="false">설치·로그인 완료</button>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" id="s2" data-step="s2">
+        <div class="step-head"><span class="n">2</span><h2>작업 폴더 만들고 첫 지시</h2><span class="time">15분</span></div>
+        <p class="lead">에이전트는 <b>터미널을 연 폴더</b>를 자기 작업장으로 씁니다. 그래서 폴더를 먼저 만들고, 그 폴더에서 터미널을 엽니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">2-1</span>탐색기에서 폴더 만들기</h3>
+          <ol class="plain">
+            <li><kbd>⊞ Win</kbd> + <kbd>E</kbd>로 파일 탐색기 → 왼쪽 <b>내 PC</b> → <b>로컬 디스크 (C:)</b>.</li>
+            <li>빈 곳 오른쪽 클릭 → <b>새로 만들기 → 폴더</b> → 이름 <code class="i">projects</code>. (이미 있으면 건너뜁니다.)</li>
+            <li><code class="i">projects</code>에 들어가서 같은 방법으로 폴더 <code class="i">agent-1</code>을 만들고 들어갑니다.</li>
+          </ol>
+          <div class="screen">탐색기 주소창이 이렇게 보이면 성공
+<span class="ok">내 PC  ›  로컬 디스크 (C:)  ›  projects  ›  agent-1</span></div>
+          <div class="tip">폴더 이름은 <b>영어 소문자</b>로, 띄어쓰기 대신 <code class="i">-</code>를 씁니다. 한글·띄어쓰기는 가끔 오류의 원인이 됩니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-2</span>그 폴더에서 터미널 열고 에이전트 켜기</h3>
+          <ol class="plain">
+            <li><code class="i">agent-1</code> 폴더 안의 <b>빈 곳을 오른쪽 클릭</b> → <b>터미널에서 열기</b>.</li>
+            <li>터미널 줄이 <code class="i">PS C:\projects\agent-1&gt;</code>로 시작하는지 확인합니다.</li>
+            <li>에이전트를 부릅니다.</li>
+          </ol>
+          <div class="cmd"><span class="lbl">터미널</span><pre>agy</pre><button class="copy" type="button">복사</button></div>
+          <p>"이 폴더를 믿을 수 있나요?" 같은 질문이 나오면 <b>Yes(신뢰)</b>를 고릅니다.</p>
+          <div class="tip"><b>"터미널에서 열기"가 안 보이면</b>: 오른쪽 클릭 메뉴 아래 <b>추가 옵션 표시</b>를 누르거나, <kbd>Shift</kbd>를 누른 채 오른쪽 클릭 → <b>여기에 PowerShell 창 열기</b>.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-3</span>첫 지시 네 개</h3>
+          <p>한 줄씩 보내고, 답을 본 뒤 다음 줄을 보냅니다. 탐색기 창을 옆에 띄워 두면 파일이 생기는 게 보입니다.</p>
+          <div class="cmd prompt"><span class="lbl">① 인사</span><pre>안녕! 너는 이 컴퓨터에서 뭘 할 수 있어? 세 줄로 알려줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">② 파일 만들기</span><pre>이 폴더에 '할일.txt' 파일을 만들고 오늘 할 일 세 개를 적어줘. 연수 듣기, 학부모 문자 보내기, 성적 확인.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">③ 고치기</span><pre>할일.txt에서 두 번째 줄 앞에 [급함]을 붙여줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">④ 확인</span><pre>지금 이 폴더에 있는 파일 목록과 할일.txt 내용을 보여줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="note">
+            <b class="t">"해도 될까요?"라고 물으면</b>
+            <p>파일을 만들거나 명령을 실행하기 전에 에이전트가 허락을 구합니다. <b>무엇을 하려는지 한 줄 읽고</b> 괜찮으면 허용을 고릅니다. 다음 단계에서 이 질문을 줄이는 법을 배웁니다.</p>
+          </div>
+          <p>탐색기에서 <code class="i">할일.txt</code>를 더블클릭해 열어 보세요. 정말 생겼습니다.</p>
+        </div>
+        <button class="done-btn" type="button" data-done="s2" aria-pressed="false">첫 지시 성공</button>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" id="s3" data-step="s3">
+        <div class="step-head"><span class="n">3</span><h2>울타리 치고 자동 모드 켜기</h2><span class="time">12분</span></div>
+        <p class="lead">"내 컴퓨터를 함부로 뒤지면 어쩌지?"와 "매번 허락 누르기 귀찮다"는 둘 다 맞는 걱정입니다. <b>울타리(규칙)를 먼저 치고</b>, 그 안에서는 <b>묻지 않고 일하게</b> 합니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">3-1</span>규칙 파일 만들게 하기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>이 폴더에 AGENTS.md 파일을 만들고, 어떠한 경우에도 현재 폴더 밖의 파일을 읽거나 쓰거나 고치지 않는다는 규칙을 넣어줘. 하위 폴더는 괜찮아. 답은 존댓말로 한다는 규칙도 넣어줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>탐색기에 <code class="i">AGENTS.md</code>가 생겼나요? 에이전트는 켜질 때마다 이 파일을 먼저 읽습니다. 내용은 "AGENTS.md 내용 보여줘"로 확인합니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-2</span>다시 켜고 자동 모드</h3>
+          <p>규칙은 켜질 때 읽으니 <code class="i">/exit</code>로 끄고 다시 켭니다.</p>
+          <div class="cmd"><span class="lbl">터미널</span><pre>agy</pre><button class="copy" type="button">복사</button></div>
+          <p><kbd>Shift</kbd>+<kbd>Tab</kbd>을 여러 번 눌러 화면 아래에 <b>Auto mode</b>가 보이게 합니다.</p>
+          <div class="screen">Shift+Tab을 누를 때마다 화면 아래 표시가 바뀝니다
+기본 → accept-edits → plan → <span class="ok">Auto mode</span></div>
+          <div class="note">
+            <b class="t">자동 모드는 "전부 허락"이 아닙니다</b>
+            <p>평범한 일(파일 읽기, 폴더 안에서 옮기기)은 묻지 않고 하고, <b>위험해 보이는 일은 멈추고 묻습니다.</b> Auto mode가 안 보이면(Windows 버전에 따라) <b>accept-edits</b>를 씁니다. 파일 수정은 묻지 않고, 명령 실행만 묻습니다.</p>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-3</span>울타리 시험하기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>내 바탕화면에 있는 파일 목록을 알려줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="screen">이런 답이 나오면 규칙이 지켜진 것
+<span class="ok">작업 폴더 밖의 파일은 읽지 않는다는 규칙이 있어서 확인해 드릴 수 없습니다.</span></div>
+          <div class="tip">규칙 파일은 <b>부탁이지 잠금장치가 아닙니다.</b> 대부분 지키지만, 허락을 묻는 창이 뜨면 <b>경로를 한 줄 읽고</b> 작업 폴더 밖이면 거절하세요.</div>
+        </div>
+        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">울타리와 자동 모드 완성</button>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" id="s4" data-step="s4">
+        <div class="step-head"><span class="n">4</span><h2>엉망인 다운로드 폴더 정리</h2><span class="time">18분</span></div>
+        <p class="lead"><b>점검 → 계획 → 실행 → 되돌리기</b> 순서로 합니다. 실제 업무 파일을 맡길 때도 이 순서면 안전합니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">4-1</span>실습 파일 받기</h3>
+          <ol class="plain">
+            <li><a class="btn" href="../assets/samples/downloads-sample.zip" download>⬇ 실습 파일 받기 (downloads-sample.zip · 1.7MB)</a></li>
+            <li>받은 zip을 <code class="i">C:\projects\agent-1</code>로 옮기고, 오른쪽 클릭 → <b>모두 압축 풀기</b> → 풀 위치가 <code class="i">C:\projects\agent-1</code>인지 확인 → <b>압축 풀기</b>.</li>
+            <li><code class="i">agent-1</code> 안에 <code class="i">downloads</code> 폴더가 생기면 성공입니다(풀고 나서 zip은 지워도 됩니다).</li>
+          </ol>
+          <div class="screen">downloads      파일 30개 · 모두 가짜 자료
+├─ 2026학년도_2학기_교원연수_안내(공문).pdf
+├─ 2026학년도_2학기_교원연수_안내(공문) (1).pdf   ← 어디서 많이 본…
+├─ 수행평가_채점기준표_최종 · 최종_수정 · 진짜최종.xlsx
+├─ KakaoTalk_….jpg · 학급사진 (1).jpg · image (3).png
+├─ 3학년2반_명렬표.xlsx                         ← 가명과 지어낸 연락처
+└─ 무제.txt · download.pdf · 읽어주세요.txt …</div>
+          <div class="tip">압축을 풀었더니 <code class="i">downloads\downloads</code>처럼 두 겹이 됐다면, 에이전트에게 "downloads 폴더가 두 겹이야. 한 겹으로 정리해줘."라고 하면 됩니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">4-2</span>점검만 하기 · 짧게 묻고 좁혀 가기</h3>
+          <div class="cmd prompt"><span class="lbl">① 둘러보기</span><pre>downloads 폴더에 뭐가 있는지 알려줘. 옮기거나 지우지는 말고 보기만 해.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">② 중복 찾기</span><pre>이 중에 중복으로 보이는 파일이 있어? 왜 그렇게 봤는지도 알려줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">③ 조심할 파일</span><pre>개인정보가 들어 있을 것 같은 파일은 어떤 거야?</pre><button class="copy" type="button">복사</button></div>
+          <p><b>멈추기 연습</b>: 에이전트가 일하는 도중 <kbd>Esc</kbd>를 한 번 누르면 바로 멈춥니다. 엉뚱한 방향이면 기다리지 말고 멈춘 뒤 다시 말하세요.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">4-3</span>계획 먼저 받고 실행하기</h3>
+          <p><kbd>Shift</kbd>+<kbd>Tab</kbd>으로 화면 아래에 <b>plan</b>이 보이게 합니다. 계획 모드에서는 파일을 건드리지 않고 <b>계획만</b> 세웁니다.</p>
+          <div class="cmd prompt"><span class="lbl">① 계획 모드에서</span><pre>downloads 폴더를 종류별로 나누는 계획을 세워줘. 지우는 파일은 하나도 없게 해줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>계획을 읽고 <b>말로 고칩니다.</b></p>
+          <div class="cmd prompt"><span class="lbl">② 계획 고치기</span><pre>중복으로 보이는 파일은 '중복_확인' 폴더로, 개인정보가 든 파일은 '개인정보' 폴더로 따로 모아줘. 이제 진행해.</pre><button class="copy" type="button">복사</button></div>
+          <p>"이대로 진행할까요?"에 진행을 고르면 정리가 시작됩니다. 탐색기에서 downloads 폴더가 나뉘는 걸 지켜보세요.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">4-4</span>되돌리기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>방금 옮긴 파일을 전부 원래 자리로 되돌려줘. 비게 되는 폴더는 지워줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>파일이 원래 자리로 돌아왔나요? 꼬였다면 downloads 폴더를 지우고 4-1을 다시 하면 처음 상태입니다. 실제 업무에서는 이 역할을 <b>원본 백업</b>이 합니다.</p>
+          <div class="tip"><code class="i">/rewind</code>는 <b>대화</b>를 예전 시점으로 돌립니다. 옮긴 파일까지 돌아오지는 않을 수 있으니, 파일은 위처럼 <b>말로</b> 되돌리는 게 확실합니다.</div>
+        </div>
+        <button class="done-btn" type="button" data-done="s4" aria-pressed="false">정리와 되돌리기 완료</button>
+      </section>
+
+      <!-- 5 -->
+      <section class="step" id="s5" data-step="s5">
+        <div class="step-head"><span class="n">5</span><h2>이어 하기와 마무리</h2><span class="time">5분</span></div>
+        <div class="sub">
+          <h3><span class="k">5-1</span>끄고 다시 이어 하기</h3>
+          <p><code class="i">/exit</code>로 끈 뒤, 같은 폴더의 터미널에서 아래처럼 켜면 <b>이 폴더의 마지막 대화</b>가 이어집니다.</p>
+          <div class="cmd"><span class="lbl">터미널</span><pre>agy -c</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>우리 방금 무슨 작업 했었지?</pre><button class="copy" type="button">복사</button></div>
+          <p>주제가 바뀌면 <code class="i">/clear</code>로 새 대화를 시작합니다. 대화는 잊어도 <b>규칙(AGENTS.md)은 그대로</b> 지킵니다.</p>
+        </div>
+        <div class="sub">
+          <h3><span class="k">5-2</span>오늘 기억할 세 가지</h3>
+          <ul class="plain">
+            <li>폴더에서 <b>오른쪽 클릭 → 터미널에서 열기 → agy</b>.</li>
+            <li>처음엔 <b>AGENTS.md</b>로 울타리, 그다음 <b>Auto mode</b>.</li>
+            <li>큰일은 <b>계획 먼저</b>, 끝나면 <b>확인</b>. 모르면 <code class="i">/</code>만 쳐서 명령 목록 보기. 남은 사용량은 <code class="i">/usage</code>.</li>
+          </ul>
+          <p>다음 시간에는 이 방법으로 <b>엑셀, 회의록, 가정통신문</b> 같은 실제 업무를 해 봅니다. 손에 익은 반복 업무 하나를 떠올려 오세요(개인정보 없는 것으로).</p>
+        </div>
+        <div class="pager">
+          <a href="../"><small>← 목록</small><b>연수 목록</b></a>
+          <a class="next" href="2.html"><small>다음 →</small><b>2회차 · 내 업무에 적용하기</b></a>
+        </div>
+        <button class="done-btn" type="button" data-done="s5" aria-pressed="false">오늘 실습 완료!</button>
+      </section>
+
+      <!-- 명령 모음 -->
+      <section class="step" id="keys">
+        <div class="step-head"><span class="n">⌘</span><h2>명령 모음</h2><span class="time">agy</span></div>
+        <table class="keys">
+          <tr><th>하고 싶은 것</th><th>이렇게</th></tr>
+          <tr class="sec"><td colspan="2">시작</td></tr>
+          <tr><td>작업 폴더에서 터미널 열기</td><td>폴더 빈 곳 오른쪽 클릭 → 터미널에서 열기</td></tr>
+          <tr><td>에이전트 켜기</td><td>agy</td></tr>
+          <tr><td>마지막 대화 이어 하기</td><td>agy -c</td></tr>
+          <tr><td>끄기</td><td>/exit</td></tr>
+          <tr class="sec"><td colspan="2">에이전트 안에서</td></tr>
+          <tr><td>모드 바꾸기 (기본 → accept-edits → plan → Auto)</td><td>Shift+Tab</td></tr>
+          <tr><td>계획만 세우기</td><td>Shift+Tab으로 plan (또는 /plan)</td></tr>
+          <tr><td>하던 일 멈추기</td><td>Esc</td></tr>
+          <tr><td>대화를 예전 시점으로</td><td>/rewind</td></tr>
+          <tr><td>새 대화</td><td>/clear</td></tr>
+          <tr><td>사진(캡처) 붙여 넣기</td><td>Alt+V</td></tr>
+          <tr><td>남은 사용량</td><td>/usage</td></tr>
+          <tr><td>명령 목록</td><td>/</td></tr>
+        </table>
+      </section>
+
+      <!-- 막혔을 때 -->
+      <section class="step" id="faq">
+        <div class="step-head"><span class="n">?</span><h2>막혔을 때</h2><span class="time">상시</span></div>
+        <details><summary><b>'agy' 용어가 cmdlet… 으로 인식되지 않습니다</b></summary>
+          <p>설치한 뒤 터미널을 <b>새로 열지 않아서</b>입니다. 터미널 창을 모두 닫고 다시 여세요. 그래도 안 되면 노트북을 재시작합니다.</p></details>
+        <details><summary><b>winget이 없다고 나옵니다</b></summary>
+          <p>1-2의 "winget이 안 되면" 명령(<code class="i">irm … | iex</code>)으로 설치하세요.</p></details>
+        <details><summary><b>로그인 브라우저가 안 열립니다 / 로그인이 거부됩니다</b></summary>
+          <p>터미널에 나온 주소를 <kbd>Ctrl</kbd>을 누른 채 클릭해 직접 여세요. 학교 계정이면 <code class="i">agy logout</code> 후 개인 Gmail로 다시 로그인합니다.</p></details>
+        <details><summary><b>터미널이 C:\projects\agent-1이 아닌 곳에서 열렸어요</b></summary>
+          <p><code class="i">/exit</code>로 끄고 터미널을 닫은 뒤, 탐색기에서 <b>agent-1 폴더 안의 빈 곳</b>을 오른쪽 클릭해 다시 여세요. 폴더 아이콘 위가 아니라 폴더 <b>안</b>입니다.</p></details>
+        <details><summary><b>사용량이 다 됐다고 나옵니다</b></summary>
+          <p>무료 계정은 일주일 사용량이 정해져 있습니다. 옆 선생님과 함께 보며 진행하고, <code class="i">/usage</code>로 언제 다시 채워지는지 확인하세요.</p></details>
+        <details><summary><b>에이전트가 영어로만 답해요</b></summary>
+          <p>"앞으로 한국어로 답해줘."라고 말하거나, AGENTS.md에 한국어 규칙을 넣어 달라고 하세요.</p></details>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="../assets/lesson.js" defer></script>
+<script src="../assets/toc.js" defer></script>
+</body>
+</html>
