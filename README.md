@@ -10,14 +10,17 @@
 - 순서: 카톡방에 안내·신청 먼저 → 강의자료는 그 뒤에
 
 ## 폴더
-- `signup/` 연수 안내 + 신청 페이지 (Apps Script 웹 앱: `Code.gs`, `index.html`)
+- `signup/` 연수 안내 + 신청 페이지 (Apps Script 웹 앱: `Code.gs`, `index.html`, `sound.html`)
+  - 접속하면 인트로(약 36초) 시작 화면 → "인트로 보기"를 누르면 애니메이션 + 배경음·효과음. 건너뛰기, 소리 끄기, 위쪽 "인트로 다시 보기"
+  - 소리는 `research/intro/make_audio.py`가 ElevenLabs(`.env`의 키)로 만들고 `sound.html`에 base64로 묶음
+- `research/intro/audio/` 원본 소리 (효과음은 원래 과정 video-04에서 가져옴)
 - `kakao.txt` 카톡방에 올릴 안내문
 
 ## 신청 페이지 올리기
 1. 새 구글 시트 만들기 (이름 예: 3학년부 AI 연수 신청)
 2. 확장 프로그램 → Apps Script
 3. `Code.gs` 내용을 통째로 붙여 넣기
-4. 왼쪽 파일 `+` → HTML → 이름 `index` → `index.html` 내용 붙여 넣기 → 저장
+4. 왼쪽 파일 `+` → HTML → 이름 `index` → `index.html` 내용 붙여 넣기, 한 번 더 `+` → HTML → 이름 `sound` → `sound.html` 내용 붙여 넣기 → 저장 (sound.html은 약 350KB라 붙여 넣을 때 몇 초 걸립니다)
 5. 배포 → 새 배포 → 톱니 → 웹 앱 → 실행: **나** / 액세스 권한: **모든 사용자** → 배포 → 권한 허용
 6. 나온 주소(`…/exec`)를 `kakao.txt`에 넣어 카톡방에 공유
 - 고친 뒤: 배포 → 배포 관리 → 연필 → 버전 **새 버전** → 배포 (주소 그대로)

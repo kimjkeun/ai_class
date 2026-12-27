@@ -3,7 +3,7 @@
  *
  * 쓰는 법
  * 1) 새 구글 시트 → 확장 프로그램 → Apps Script
- * 2) 이 파일 내용을 Code.gs 에 붙여 넣고, 파일 추가(+) → HTML → 이름 "index" 로 index.html 내용을 붙여 넣기
+ * 2) 이 파일 내용을 Code.gs 에 붙여 넣고, 파일 추가(+) → HTML → 이름 "index" 로 index.html, 이름 "sound" 로 sound.html 내용을 붙여 넣기
  * 3) 배포 → 새 배포 → 유형: 웹 앱 → 실행: 나 / 액세스: 모든 사용자 → 배포 → 나온 주소(…/exec)를 카톡방에 공유
  * 고친 뒤에는 배포 → 배포 관리 → 연필 → 버전: 새 버전 → 배포 (주소는 그대로)
  *
@@ -29,6 +29,11 @@ function doGet() {
   return HtmlService.createTemplateFromFile('index').evaluate()
     .setTitle('3학년부 AI 에이전트 연수 신청')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+// index.html 안에서 <?!= include('sound') ?> 로 다른 HTML 파일(소리)을 끼워 넣음
+function include(name) {
+  return HtmlService.createHtmlOutputFromFile(name).getContent();
 }
 
 function sheet_() {
