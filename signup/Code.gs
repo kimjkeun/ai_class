@@ -81,13 +81,13 @@ function fail_(key) {
 
 /* ---------- 페이지에서 google.script.run 으로 부르는 함수 ---------- */
 
-// 시간별 신청 인원 (이름은 내보내지 않음)
+// 시간별 신청 인원과 이름 (신청 현황에 함께 보여 줌. 비밀번호·Gmail 여부는 내보내지 않음)
 function getSummary() {
   const rows = sheet_().getDataRange().getDisplayValues().slice(1).filter(r => r[0]);
-  const counts = {};
-  SLOTS.forEach(s => counts[s.id] = 0);
-  rows.forEach(r => slotIds_(r[3]).forEach(id => counts[id]++));
-  return { total: rows.length, slots: SLOTS, counts: counts, gmail: GMAIL_OPTIONS };
+  const counts = {}, names = {};
+  SLOTS.forEach(s => { counts[s.id] = 0; names[s.id] = []; });
+  rows.forEach(r => slotIds_(r[3]).forEach(id => { counts[id]++; names[id].push(unquote_(r[2])); }));
+  return { total: rows.length, slots: SLOTS, counts: counts, names: names, gmail: GMAIL_OPTIONS };
 }
 
 function loadMine(name, pin) {

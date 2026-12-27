@@ -53,6 +53,19 @@
   #status.ok { color:var(--green); } #status.err { color:#B3261E; }
   .done { display:none; background:var(--green); color:#fff; border-radius:14px; padding:18px; margin-top:14px; }
   .done b { font-size:18px; }
+  .board { display:grid; gap:8px; }
+  .bd { background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 14px; }
+  .bd.top { border:2px solid var(--yel); }
+  .bd .hd { display:flex; align-items:baseline; gap:8px; }
+  .bd .hd b { min-width:92px; }
+  .bd .hd span { color:var(--muted); font-size:14px; flex:1; }
+  .bd .hd em { font-style:normal; color:var(--green); font-weight:800; }
+  .bar { height:6px; background:var(--soft); border-radius:99px; margin:8px 0; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--green); border-radius:99px; }
+  .bd.top .bar i { background:var(--yel); }
+  .who { display:flex; flex-wrap:wrap; gap:5px; }
+  .who span { background:var(--soft); border-radius:999px; padding:1px 10px; font-size:13.5px; }
+  .who small { color:var(--muted); }
   footer { color:var(--muted); font-size:13px; margin-top:40px; text-align:center; }
   @media (max-width:480px) { h1 { font-size:23px; } .row2 { grid-template-columns:1fr; } label.slot .d { min-width:80px; } }
 </style>
@@ -275,7 +288,7 @@
   <form id="f" autocomplete="off">
     <div class="slots" id="slots"><div class="card">시간 목록을 불러오는 중…</div></div>
 
-    <div class="field"><span>이름</span><input type="text" name="name" maxlength="20" required placeholder="홍길동"></div>
+    <div class="field"><span>이름 <small>아래 신청 현황에 함께 보입니다</small></span><input type="text" name="name" maxlength="20" required placeholder="홍길동"></div>
 
     <div class="field"><span>개인 Gmail 계정</span><div class="chips" id="gmail"></div></div>
 
@@ -288,6 +301,11 @@
   </form>
 
   <div class="done" id="done"><b>신청 완료!</b><br><span id="doneText"></span><br>시간이 정해지면 카톡방에 알려 드릴게요.</div>
+
+  <h2 id="result"><span class="n">4</span>신청 현황</h2>
+  <p style="margin:0 0 12px;color:var(--muted)">지금까지 <b id="total">0</b>명이 신청했어요. 노란 테두리가 가장 많이 겹치는 시간입니다.
+    <button class="ghost" type="button" id="refresh">새로고침</button></p>
+  <div class="board" id="board"></div>
 
   <footer>3학년부 AI 에이전트 연수 · 입력한 내용은 연수 운영에만 씁니다.</footer>
 </main>
@@ -312,9 +330,24 @@
         <span class="cnt">${sum.counts[s.id] || 0}명</span></label>`).join('');
   }
 
+  function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  function renderBoard(sum) {
+    document.getElementById('total').textContent = sum.total;
+    const max = Math.max(1, ...sum.slots.map(s => sum.counts[s.id] || 0));
+    document.getElementById('board').innerHTML = sum.slots.map(s => {
+      const n = sum.counts[s.id] || 0, names = (sum.names || {})[s.id] || [];
+      return `<div class="bd ${n && n === max ? 'top' : ''}">
+        <div class="hd"><b>${s.day}</b><span>${s.label} · ${s.time}</span><em>${n}명</em></div>
+        <div class="bar"><i style="width:${n / max * 100}%"></i></div>
+        <div class="who">${names.length ? names.map(x => `<span>${esc(x)}</span>`).join('') : '<small>아직 없어요</small>'}</div></div>`;
+    }).join('');
+  }
+
   function init(sum) {
     SUMMARY = sum;
     renderSlots(sum);
+    renderBoard(sum);
     if (!document.querySelector('#gmail input')) chips(document.getElementById('gmail'), 'gmail', sum.gmail);
   }
 
@@ -322,6 +355,7 @@
     return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg1, arg2));
   }
 
+  document.getElementById('refresh').addEventListener('click', () => call('getSummary').then(init));
   call('getSummary').then(init).catch(() => setStatus('시간 목록을 불러오지 못했어요. 새로고침해 주세요.', 'err'));
 
   f.addEventListener('submit', async e => {
