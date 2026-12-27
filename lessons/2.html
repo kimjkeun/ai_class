@@ -22,7 +22,7 @@
   <section class="lesson-hero">
     <div class="meta"><span><b>2회차</b></span><span>내 업무에 적용하기</span><span>80분</span><span>Antigravity CLI (agy)</span></div>
     <h1>내 업무에 적용하기</h1>
-    <p class="goal">오늘의 목표: <span class="mark">엑셀, 회의록, 가정통신문, 파일 이름 바꾸기를 말로 시켜 보고, 내 업무 하나에 써 본다.</span> 코드는 몰라도 됩니다. 필요한 도구는 에이전트가 알아서 챙깁니다.</p>
+    <p class="goal">오늘의 목표: <span class="mark">엑셀, 회의록, 한글 가정통신문, 파일 이름 바꾸기를 말로 시켜 보고, 내 업무 하나에 써 본다.</span> 코드는 몰라도 됩니다. 필요한 도구는 에이전트가 알아서 챙깁니다.</p>
     <div class="takeaways">
       <span><b>①</b>무엇을 · 어디에 · 어떻게</span>
       <span><b>②</b>결과 확인 → 고쳐 말하기</span>
@@ -35,9 +35,9 @@
       <a href="#s0"><b><span>0</span></b>준비<small>10분</small></a>
       <a href="#s1"><b><span>1</span></b>엑셀 · 명렬표<small>20분</small></a>
       <a href="#s2"><b><span>2</span></b>회의 메모 → 회의록<small>12분</small></a>
-      <a href="#s3"><b><span>3</span></b>가정통신문 초안<small>10분</small></a>
+      <a href="#s3"><b><span>3</span></b>한글(HWPX) 양식<small>14분</small></a>
       <a href="#s4"><b><span>4</span></b>파일 이름 한꺼번에<small>8분</small></a>
-      <a href="#s5"><b><span>5</span></b>내 업무 하나<small>20분</small></a>
+      <a href="#s5"><b><span>5</span></b>내 업무 하나<small>16분</small></a>
       <a href="#faq" class="faq-link"><b>?</b>막혔을 때<small>상시</small></a>
     </nav>
 
@@ -111,15 +111,40 @@
 
       <!-- 3 -->
       <section class="step" id="s3" data-step="s3">
-        <div class="step-head"><span class="n">3</span><h2>가정통신문 초안</h2><span class="time">10분</span></div>
-        <p class="lead">방금 만든 회의록에서 <b>필요한 내용을 꺼내</b> 가정통신문을 쓰게 합니다. 파일끼리 이어 쓰는 게 에이전트의 장점입니다.</p>
-        <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>3학년부_협의회_회의록.docx를 보고 학부모님께 보낼 졸업식 안내 가정통신문 '졸업식_안내.docx'를 써줘. 학교 이름은 ○○고등학교로 두고, 정중한 말투로 A4 한 장 안에. 일시·장소는 표로 넣어줘.</pre><button class="copy" type="button">복사</button></div>
-        <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>문장을 조금 더 짧고 따뜻하게 바꾸고, 맨 아래에 '문의: 3학년부' 한 줄과 날짜를 넣어줘.</pre><button class="copy" type="button">복사</button></div>
+        <div class="step-head"><span class="n">3</span><h2>한글(HWPX) 양식 채우기</h2><span class="time">14분</span></div>
+        <p class="lead">학교 문서는 대부분 한글 파일이죠. 한글 프로그램을 열지 않고, <b>양식의 빈칸을 에이전트가 채우게</b> 합니다. 방금 만든 회의록에서 필요한 내용을 꺼내 쓰는 것도 해 봅니다.</p>
         <div class="note">
-          <b class="t">학교 양식이 있다면</b>
-          <p>학교 가정통신문 양식(.docx)을 이 폴더에 넣고 "이 양식에 내용만 채워서 새 파일로 저장해줘"라고 하면 됩니다. 한글(.hwp) 파일은 바로 못 여는 경우가 많으니, 한글에서 <b>다른 이름으로 저장 → .docx 또는 .hwpx</b>로 바꿔 넣으세요.</p>
+          <b class="t">확장자가 .hwpx여야 합니다</b>
+          <p>예전 형식인 <code class="i">.hwp</code>는 에이전트가 잘 못 엽니다. 내 양식을 쓸 때는 한글에서 파일을 열고 <b>파일 → 다른 이름으로 저장 → 파일 형식: HWPX</b>로 저장한 사본을 쓰세요.</p>
         </div>
-        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">가정통신문 완료</button>
+
+        <div class="sub">
+          <h3><span class="k">3-1</span>연습 양식 받기</h3>
+          <ol class="plain">
+            <li><a class="btn" href="https://kimjkeun.github.io/AI_teachr/assets/samples/hwpx-sample.zip">⬇ 한글 양식 받기 (hwpx-sample.zip · 양식 2개)</a></li>
+            <li>받은 zip을 <code class="i">C:\projects\agent-2</code>로 옮기고 오른쪽 클릭 → <b>모두 압축 풀기</b> → 위치가 <code class="i">agent-2</code>인지 확인 → <b>압축 풀기</b>.</li>
+          </ol>
+          <div class="screen">agent-2
+├─ 2026 가정통신문 양식.hwpx
+└─ 2026 고사원안 양식.hwpx</div>
+          <p>한글 파일을 처음 다루는 거라면, 먼저 준비를 부탁합니다.</p>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>이제 한글(.hwpx) 파일도 읽고 고칠 거야. 필요한 걸 준비해줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-2</span>가정통신문 · 회의록 내용으로 채우기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>2026 가정통신문 양식.hwpx를 복사해서 '졸업식_안내.hwpx'를 만들어줘. 제목은 '제○회 졸업식 안내', 날짜는 2026. 12. 30.으로 바꾸고, 본문은 3학년부_협의회_회의록.docx의 졸업식 내용으로 학부모님께 정중하게 써줘. &lt;참고&gt; 상자는 지워줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>확인: 새 파일을 <b>더블클릭해 한글로 열어</b> 제목·날짜·본문이 바뀌었는지, 모양이 깨지지 않았는지 봅니다. 원본 양식은 그대로여야 합니다.</p>
+          <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>본문을 조금 더 짧고 따뜻하게 바꾸고, 일시·장소는 줄을 나눠 눈에 띄게 해줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="tip">한글에서 파일이 열려 있으면 에이전트가 고치지 못합니다. 확인한 뒤에는 한글을 <b>닫고</b> 고쳐 말하세요.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-3</span>더 해보기 · 고사원안 빈칸 채우기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>2026 고사원안 양식.hwpx의 빈칸을 채워서 새 파일로 저장해줘. 2학기 기말고사, 3학년 국어, 12월 10일 목요일, 선택형 20문항 60점, 서답형 2문항 40점이야.</pre><button class="copy" type="button">복사</button></div>
+          <p>위쪽의 학기, 날짜, 학년, 과목, 문항 수와 점수 칸이 채워졌는지 한글로 열어 확인합니다.</p>
+        </div>
+        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">한글 양식 채우기 완료</button>
       </section>
 
       <!-- 4 -->
@@ -134,7 +159,7 @@
 
       <!-- 5 -->
       <section class="step" id="s5" data-step="s5">
-        <div class="step-head"><span class="n">5</span><h2>내 업무 하나에 써 보기</h2><span class="time">20분</span></div>
+        <div class="step-head"><span class="n">5</span><h2>내 업무 하나에 써 보기</h2><span class="time">16분</span></div>
         <p class="lead">떠올려 온 반복 업무 하나를 골라 직접 해 봅니다. 어떻게 시킬지 모르겠으면 <b>에이전트에게 먼저 물어보면</b> 됩니다.</p>
         <div class="cmd prompt"><span class="lbl">어떻게 시킬지 모를 때</span><pre>나는 매번 [업무를 한두 줄로]를 이렇게 해: [지금 하는 방법]. 이걸 너한테 맡기려면 어떤 파일을 이 폴더에 넣고 어떻게 말하면 돼? 단계로 알려줘.</pre><button class="copy" type="button">복사</button></div>
         <div class="screen">선생님들이 많이 해 본 예
