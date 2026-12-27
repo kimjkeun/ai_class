@@ -1,5 +1,7 @@
 # 3학년부 AI 에이전트 연수 (4시간 · 80분 × 3회)
 
+- 강의자료 주소: https://kimjkeun.github.io/ai_class/ (저장소 kimjkeun/ai_class, `main` 브랜치 GitHub Pages, 2026-12-28 공개)
+
 원래 과정(`C:\Projects\AI_teachr`, 수요 AI 에이전트 빌더스)을 3학년부 선생님용으로 줄여 다시 짠 과정입니다.
 
 ## 정한 것 (2026-12-27)
