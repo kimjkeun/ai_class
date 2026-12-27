@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root { --ink:#173126; --green:#1F5E46; --dark:#14291F; --yel:#F4C21B; --paper:#F3F5F0; --muted:#5B6B63; --line:#D6DED4; --soft:#E3EDE5; --softy:#FFF3C4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.6; -webkit-text-size-adjust:100%; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 18px 60px; }
+  header.hero { background:var(--dark); color:#fff; padding:34px 0 30px; }
+  header.hero .wrap { padding-bottom:0; }
+  .tag { display:inline-block; background:var(--yel); color:var(--dark); font-weight:800; font-size:13px; padding:3px 10px; border-radius:999px; }
+  h1 { font-size:27px; line-height:1.3; margin:12px 0 8px; letter-spacing:-0.5px; }
+  .lead { color:#CFE0D6; margin:0; font-size:15.5px; }
+  .facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .facts span { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); padding:4px 10px; border-radius:8px; font-size:13.5px; }
+  h2 { font-size:19px; margin:34px 0 12px; display:flex; align-items:center; gap:8px; }
+  h2 .n { background:var(--green); color:#fff; font-size:13px; width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .sessions { display:grid; gap:10px; }
+  .s { background:#fff; border:1px solid var(--line); border-left:6px solid var(--green); border-radius:12px; padding:14px 16px; }
+  .s b.t { font-size:16px; }
+  .s .k { color:var(--green); font-weight:800; font-size:13px; }
+  .s p { margin:4px 0 0; color:var(--muted); font-size:14.5px; }
+  .s.web { border-left-color:var(--yel); }
+  ul.tidy { margin:0; padding-left:20px; }
+  ul.tidy li { margin:4px 0; }
+  .note { background:var(--softy); border-radius:10px; padding:10px 14px; font-size:14px; margin-top:10px; }
+  .slots { display:grid; gap:8px; }
+  label.slot { display:flex; align-items:center; gap:12px; background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:11px 14px; cursor:pointer; }
+  label.slot:has(input:checked) { border-color:var(--green); background:var(--soft); }
+  label.slot input { width:20px; height:20px; accent-color:var(--green); flex:none; }
+  label.slot .d { font-weight:700; min-width:92px; }
+  label.slot .tm { color:var(--muted); font-size:14px; flex:1; }
+  label.slot .cnt { font-size:13px; color:var(--green); font-weight:700; white-space:nowrap; }
+  .field { margin:14px 0; }
+  .field > span { display:block; font-weight:700; margin-bottom:6px; font-size:15px; }
+  .field small { color:var(--muted); font-weight:400; }
+  input[type=text], input[type=password], textarea { width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  textarea { min-height:80px; resize:vertical; }
+  input:focus, textarea:focus { outline:none; border-color:var(--green); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chips label { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; font-size:15px; }
+  .chips label:has(input:checked) { border-color:var(--green); background:var(--green); color:#fff; }
+  .chips input { display:none; }
+  button { font:inherit; font-weight:800; border:0; border-radius:12px; cursor:pointer; }
+  .submit { width:100%; background:var(--yel); color:var(--dark); font-size:17px; padding:14px; margin-top:8px; }
+  .submit:disabled { opacity:.6; }
+  .ghost { background:transparent; color:var(--green); text-decoration:underline; padding:4px 0; font-weight:700; }
+  #status { margin-top:10px; font-weight:700; min-height:1.4em; }
+  #status.ok { color:var(--green); } #status.err { color:#B3261E; }
+  .done { display:none; background:var(--green); color:#fff; border-radius:14px; padding:18px; margin-top:14px; }
+  .done b { font-size:18px; }
+  footer { color:var(--muted); font-size:13px; margin-top:40px; text-align:center; }
+  @media (max-width:480px) { h1 { font-size:23px; } .row2 { grid-template-columns:1fr; } label.slot .d { min-width:80px; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">3학년부 연수 안내</span>
+    <h1>말로 일 시키는 AI 에이전트,<br>4시간 만에 내 업무와 웹까지</h1>
+    <p class="lead">챗봇에게 묻는 데서 한 걸음 더. 내 컴퓨터의 파일을 직접 정리하고, 문서를 만들고, 구글 시트와 연결된 웹 페이지까지 말로 만들어 봅니다. 코딩을 몰라도 괜찮습니다.</p>
+    <div class="facts"><span>🕐 80분 × 3회</span><span>🤖 Gemini CLI (무료)</span><span>💻 노트북 지참 권장</span><span>📍 장소는 추후 안내</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2><span class="n">1</span>무엇을 배우나요</h2>
+  <div class="sessions">
+    <div class="s"><span class="k">1회차 · 80분</span><br><b class="t">AI 에이전트 익히기</b>
+      <p>웹 챗봇과 에이전트는 무엇이 다를까. Gemini CLI를 설치하고, 작업 폴더를 정하고, 규칙을 정해 안전하게 일을 맡기는 법. 엉망인 다운로드 폴더를 말 한마디로 정리해 봅니다.</p></div>
+    <div class="s"><span class="k">2회차 · 80분</span><br><b class="t">내 업무에 적용하기</b>
+      <p>명렬표 엑셀을 반별로 나누고 집계하기, 회의 메모를 회의록으로, 가정통신문 초안, 파일 이름 한꺼번에 바꾸기. 마지막엔 각자 가져온 실제 업무 하나에 써 봅니다.</p></div>
+    <div class="s web"><span class="k">3회차 · 80분</span><br><b class="t">구글 Apps Script로 웹 만들기</b>
+      <p>상담 신청, 졸업 롤링페이퍼, 진학 결과 조사처럼 우리 학년에 필요한 웹 페이지를 말로 만들고, 구글 시트에 저장되게 한 뒤 주소로 공유합니다. <b>지금 보고 계신 이 신청 페이지도 같은 방법으로 만들었습니다.</b></p></div>
+  </div>
+
+  <h2><span class="n">2</span>준비물</h2>
+  <div class="card">
+    <ul class="tidy">
+      <li><b>노트북</b> (Windows 권장). 학교 PC도 되지만, 프로그램 설치가 막혀 있을 수 있어요.</li>
+      <li><b>개인 Gmail 계정</b>: Gemini CLI 로그인과 Apps Script에 씁니다. 학교 계정은 로그인이 막히는 경우가 있어 개인 계정을 권장해요.</li>
+      <li>2회차에 써 볼 <b>내 업무 하나</b> (학생 이름·연락처 같은 개인정보가 없는 자료로)</li>
+    </ul>
+    <div class="note">비용은 없습니다. Gemini CLI는 개인 구글 계정으로 무료로 쓸 수 있어요.</div>
+  </div>
+
+  <h2><span class="n">3</span>신청하기</h2>
+  <p style="margin:0 0 12px;color:var(--muted)">가능한 시간을 <b>모두</b> 골라 주세요. 많이 겹치는 시간으로 3번을 정해 다시 알려 드립니다.<br>숫자는 지금까지 그 시간을 고른 선생님 수예요.</p>
+
+  <form id="f" autocomplete="off">
+    <div class="slots" id="slots"><div class="card">시간 목록을 불러오는 중…</div></div>
+
+    <div class="field"><span>다른 가능한 시간 <small>(선택)</small></span>
+      <input type="text" name="other" maxlength="200" placeholder="예: 29일 오후 2시 이후도 가능"></div>
+
+    <div class="row2">
+      <div class="field"><span>이름</span><input type="text" name="name" maxlength="20" required placeholder="홍길동"></div>
+      <div class="field"><span>교과 <small>(선택)</small></span><input type="text" name="subject" maxlength="20" placeholder="예: 수학"></div>
+    </div>
+
+    <div class="field"><span>사용할 컴퓨터</span><div class="chips" id="pc"></div></div>
+    <div class="field"><span>개인 Gmail 계정</span><div class="chips" id="gmail"></div></div>
+
+    <div class="field"><span>만들어 보고 싶은 것, 하고 싶은 말 <small>(선택)</small></span>
+      <textarea name="wish" maxlength="500" placeholder="예: 상담 신청 받는 페이지, 반복되는 엑셀 정리"></textarea></div>
+
+    <div class="field"><span>비밀번호 4자리 <small>나중에 신청을 고칠 때 씁니다</small></span>
+      <input type="password" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="숫자 4자리"></div>
+
+    <button class="submit" type="submit" id="go">신청하기</button>
+    <button class="ghost" type="button" id="load">이미 신청했어요 · 이름과 비밀번호로 불러와 고치기</button>
+    <div id="status"></div>
+  </form>
+
+  <div class="done" id="done"><b>신청 완료!</b><br><span id="doneText"></span><br>시간이 정해지면 카톡방에 알려 드릴게요.</div>
+
+  <footer>3학년부 AI 에이전트 연수 · 입력한 내용은 연수 운영에만 씁니다.</footer>
+</main>
+
+<script>
+  const f = document.getElementById('f');
+  const statusEl = document.getElementById('status');
+  let SUMMARY = null;
+  const ERR = { bad_input: '이름과 비밀번호 4자리(숫자)를 확인해 주세요.', bad_pin: '비밀번호가 맞지 않아요.', locked: '비밀번호를 여러 번 틀려 10분 동안 잠겼어요.', not_found: '그 이름으로 된 신청이 없어요.' };
+
+  function setStatus(t, cls) { statusEl.textContent = t; statusEl.className = cls || ''; }
+
+  function chips(el, name, opts) {
+    el.innerHTML = opts.map(o => `<label><input type="radio" name="${name}" value="${o}">${o}</label>`).join('');
+  }
+
+  function renderSlots(sum, checked) {
+    const keep = checked || [...f.querySelectorAll('input[name=slot]:checked')].map(i => i.value);
+    document.getElementById('slots').innerHTML = sum.slots.map(s => `
+      <label class="slot"><input type="checkbox" name="slot" value="${s.id}" ${keep.includes(s.id) ? 'checked' : ''}>
+        <span class="d">${s.day}</span><span class="tm">${s.label} · ${s.time}</span>
+        <span class="cnt">${sum.counts[s.id] || 0}명</span></label>`).join('');
+  }
+
+  function init(sum) {
+    SUMMARY = sum;
+    renderSlots(sum);
+    if (!document.querySelector('#pc input')) { chips(document.getElementById('pc'), 'pc', sum.pc); chips(document.getElementById('gmail'), 'gmail', sum.gmail); }
+  }
+
+  function call(fn, arg1, arg2) {
+    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg1, arg2));
+  }
+
+  call('getSummary').then(init).catch(() => setStatus('시간 목록을 불러오지 못했어요. 새로고침해 주세요.', 'err'));
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const slots = [...f.querySelectorAll('input[name=slot]:checked')].map(i => i.value);
+    if (!slots.length && !f.other.value.trim()) { setStatus('가능한 시간을 하나 이상 골라 주세요.', 'err'); return; }
+    const d = { name: f.elements.name.value, subject: f.subject.value, slots, other: f.other.value,
+      pc: (f.querySelector('input[name=pc]:checked') || {}).value || '', gmail: (f.querySelector('input[name=gmail]:checked') || {}).value || '',
+      wish: f.wish.value, pin: f.pin.value };
+    const btn = document.getElementById('go'); btn.disabled = true; setStatus('저장하는 중…');
+    try {
+      const r = await call('saveMine', d);
+      if (!r.ok) { setStatus(ERR[r.error] || '저장하지 못했어요.', 'err'); return; }
+      init(r.summary);
+      setStatus(r.updated ? '고친 내용을 저장했어요.' : '', 'ok');
+      document.getElementById('doneText').textContent = `${d.name.trim()} 선생님, ${slots.length}개 시간을 골라 주셨어요. ${r.updated ? '(수정됨)' : ''}`;
+      document.getElementById('done').style.display = 'block';
+      document.getElementById('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) { setStatus('저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'err'); }
+    finally { btn.disabled = false; }
+  });
+
+  document.getElementById('load').addEventListener('click', async () => {
+    if (!f.elements.name.value.trim() || !/^[0-9]{4}$/.test(f.pin.value)) { setStatus('이름과 비밀번호 4자리를 먼저 적고 눌러 주세요.', 'err'); f.elements.name.focus(); return; }
+    setStatus('불러오는 중…');
+    try {
+      const r = await call('loadMine', f.elements.name.value, f.pin.value);
+      if (!r.ok) { setStatus(ERR[r.error] || '불러오지 못했어요.', 'err'); return; }
+      const v = r.row;
+      f.subject.value = v.subject; f.other.value = v.other; f.wish.value = v.wish;
+      [['pc', v.pc], ['gmail', v.gmail]].forEach(([n, val]) => f.querySelectorAll(`input[name=${n}]`).forEach(i => i.checked = i.value === val));
+      if (SUMMARY) renderSlots(SUMMARY, v.slots);
+      setStatus('불러왔어요. 고친 뒤 "신청하기"를 누르면 저장됩니다.', 'ok');
+    } catch (err) { setStatus('불러오지 못했어요.', 'err'); }
+  });
+</script>
+</body>
+</html>
