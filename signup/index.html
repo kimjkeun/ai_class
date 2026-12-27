@@ -94,19 +94,9 @@
   <form id="f" autocomplete="off">
     <div class="slots" id="slots"><div class="card">시간 목록을 불러오는 중…</div></div>
 
-    <div class="field"><span>다른 가능한 시간 <small>(선택)</small></span>
-      <input type="text" name="other" maxlength="200" placeholder="예: 29일 오후 2시 이후도 가능"></div>
+    <div class="field"><span>이름</span><input type="text" name="name" maxlength="20" required placeholder="홍길동"></div>
 
-    <div class="row2">
-      <div class="field"><span>이름</span><input type="text" name="name" maxlength="20" required placeholder="홍길동"></div>
-      <div class="field"><span>교과 <small>(선택)</small></span><input type="text" name="subject" maxlength="20" placeholder="예: 수학"></div>
-    </div>
-
-    <div class="field"><span>사용할 컴퓨터</span><div class="chips" id="pc"></div></div>
     <div class="field"><span>개인 Gmail 계정</span><div class="chips" id="gmail"></div></div>
-
-    <div class="field"><span>만들어 보고 싶은 것, 하고 싶은 말 <small>(선택)</small></span>
-      <textarea name="wish" maxlength="500" placeholder="예: 상담 신청 받는 페이지, 반복되는 엑셀 정리"></textarea></div>
 
     <div class="field"><span>비밀번호 4자리 <small>나중에 신청을 고칠 때 씁니다</small></span>
       <input type="password" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="숫자 4자리"></div>
@@ -144,7 +134,7 @@
   function init(sum) {
     SUMMARY = sum;
     renderSlots(sum);
-    if (!document.querySelector('#pc input')) { chips(document.getElementById('pc'), 'pc', sum.pc); chips(document.getElementById('gmail'), 'gmail', sum.gmail); }
+    if (!document.querySelector('#gmail input')) chips(document.getElementById('gmail'), 'gmail', sum.gmail);
   }
 
   function call(fn, arg1, arg2) {
@@ -156,10 +146,8 @@
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const slots = [...f.querySelectorAll('input[name=slot]:checked')].map(i => i.value);
-    if (!slots.length && !f.other.value.trim()) { setStatus('가능한 시간을 하나 이상 골라 주세요.', 'err'); return; }
-    const d = { name: f.elements.name.value, subject: f.subject.value, slots, other: f.other.value,
-      pc: (f.querySelector('input[name=pc]:checked') || {}).value || '', gmail: (f.querySelector('input[name=gmail]:checked') || {}).value || '',
-      wish: f.wish.value, pin: f.pin.value };
+    if (!slots.length) { setStatus('가능한 시간을 하나 이상 골라 주세요.', 'err'); return; }
+    const d = { name: f.elements.name.value, slots, gmail: (f.querySelector('input[name=gmail]:checked') || {}).value || '', pin: f.pin.value };
     const btn = document.getElementById('go'); btn.disabled = true; setStatus('저장하는 중…');
     try {
       const r = await call('saveMine', d);
@@ -180,8 +168,7 @@
       const r = await call('loadMine', f.elements.name.value, f.pin.value);
       if (!r.ok) { setStatus(ERR[r.error] || '불러오지 못했어요.', 'err'); return; }
       const v = r.row;
-      f.subject.value = v.subject; f.other.value = v.other; f.wish.value = v.wish;
-      [['pc', v.pc], ['gmail', v.gmail]].forEach(([n, val]) => f.querySelectorAll(`input[name=${n}]`).forEach(i => i.checked = i.value === val));
+      f.querySelectorAll('input[name=gmail]').forEach(i => i.checked = i.value === v.gmail);
       if (SUMMARY) renderSlots(SUMMARY, v.slots);
       setStatus('불러왔어요. 고친 뒤 "신청하기"를 누르면 저장됩니다.', 'ok');
     } catch (err) { setStatus('불러오지 못했어요.', 'err'); }

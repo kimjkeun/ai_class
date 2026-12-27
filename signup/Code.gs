@@ -11,7 +11,7 @@
  * 비밀번호는 해시로만 저장합니다. B열을 비우면 그 사람의 비밀번호가 초기화됩니다.
  */
 const SHEET_NAME = '신청';
-const HEADERS = ['key', 'pin', '이름', '교과', '가능한 시간', '다른 가능 시간', '사용할 컴퓨터', '개인 Gmail', '만들어 보고 싶은 것', '처음 제출', '마지막 수정'];
+const HEADERS = ['key', 'pin', '이름', '가능한 시간', '개인 Gmail', '처음 제출', '마지막 수정'];
 const SLOTS = [
   { id: 'd28a', day: '12.28 (월)', label: '2~3교시', time: '9:10 – 10:40' },
   { id: 'd28b', day: '12.28 (월)', label: '5~6교시', time: '12:20 – 13:50' },
@@ -21,9 +21,8 @@ const SLOTS = [
   { id: 'd30a', day: '12.30 (수)', label: '1~2교시', time: '8:20 – 9:50' },
   { id: 'd30b', day: '12.30 (수)', label: '3~4교시', time: '10:00 – 11:30' }
 ];
-const PC_OPTIONS = ['내 노트북', '학교 PC', '아직 모름'];
 const GMAIL_OPTIONS = ['있음', '없음', '모름'];
-const LIMITS = { name: 20, subject: 20, other: 200, wish: 500 };
+const LIMITS = { name: 20 };
 const MAX_FAILS = 5, LOCK_SECONDS = 600;
 
 function doGet() {
@@ -37,7 +36,7 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.getRange('A:K').setNumberFormat('@');
+    sh.getRange('A:G').setNumberFormat('@');
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
     sh.hideColumns(1, 2);
@@ -82,8 +81,8 @@ function getSummary() {
   const rows = sheet_().getDataRange().getDisplayValues().slice(1).filter(r => r[0]);
   const counts = {};
   SLOTS.forEach(s => counts[s.id] = 0);
-  rows.forEach(r => slotIds_(r[4]).forEach(id => counts[id]++));
-  return { total: rows.length, slots: SLOTS, counts: counts, pc: PC_OPTIONS, gmail: GMAIL_OPTIONS };
+  rows.forEach(r => slotIds_(r[3]).forEach(id => counts[id]++));
+  return { total: rows.length, slots: SLOTS, counts: counts, gmail: GMAIL_OPTIONS };
 }
 
 function loadMine(name, pin) {
@@ -94,7 +93,7 @@ function loadMine(name, pin) {
   if (!f) return { ok: false, error: 'not_found' };
   if (f.values[1] && f.values[1] !== hash_(key, pin)) { fail_(key); return { ok: false, error: 'bad_pin' }; }
   const v = f.values;
-  return { ok: true, row: { name: unquote_(v[2]), subject: unquote_(v[3]), slots: slotIds_(v[4]), other: unquote_(v[5]), pc: v[6], gmail: v[7], wish: unquote_(v[8]) } };
+  return { ok: true, row: { name: unquote_(v[2]), slots: slotIds_(v[3]), gmail: v[4] } };
 }
 
 function saveMine(d) {
@@ -112,10 +111,9 @@ function saveMine(d) {
     const h = hash_(key, pin);
     if (f && f.values[1] && f.values[1] !== h) { fail_(key); return { ok: false, error: 'bad_pin' }; }
     const now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
-    const row = [key, h, name, clean_(d.subject, LIMITS.subject), slotText_(d.slots), clean_(d.other, LIMITS.other),
-      PC_OPTIONS.indexOf(d.pc) !== -1 ? d.pc : '', GMAIL_OPTIONS.indexOf(d.gmail) !== -1 ? d.gmail : '', clean_(d.wish, LIMITS.wish)];
+    const row = [key, h, name, slotText_(d.slots), GMAIL_OPTIONS.indexOf(d.gmail) !== -1 ? d.gmail : ''];
     if (f) {
-      sh.getRange(f.index, 1, 1, HEADERS.length).setValues([row.concat([f.values[9], now])]);
+      sh.getRange(f.index, 1, 1, HEADERS.length).setValues([row.concat([f.values[5], now])]);
       return { ok: true, updated: true, summary: getSummary() };
     }
     sh.appendRow(row.concat([now, now]));
